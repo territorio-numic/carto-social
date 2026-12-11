@@ -3,8 +3,9 @@ project:
   output-dir: docs
   render:
     - index.qmd
-    - carto-social_report.qmd
     - carto-social_slide.qmd
+    - carto-social_practico.qmd
+    - carto-social_report.qmd
 
 execute:
   freeze: auto
@@ -20,11 +21,11 @@ website:
     left:
       - text: "Inicio"
         href: index.qmd
-      - text: "Manual del Taller (Reporte)"
-        href: carto-social_report.qmd
       - text: "Presentación (Slides)"
         href: carto-social_slide.qmd
         target: "_blank"
+      - text: "Sesión Práctica"
+        href: carto-social_practico.qmd
     right:
       - text: "Curso 2: Geovisor-IA →"
         href: https://territorio-numic.github.io/geovisor-ia/

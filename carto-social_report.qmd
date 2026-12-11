@@ -82,7 +82,9 @@ En Sociología, Ciencia Política, Antropología Urbana, Trabajo Social y Econom
 Cuando ignoramos la localización geográfica de los datos tradicionales:
 
 1.  **Ocultamos bolsones micro-territoriales de desigualdad:** Un barrio puede exhibir un promedio socioeconómico medio y, al mismo tiempo, concentrar en tres manzanas específicas un severo hacinamiento o arriendo informal sin contrato.
-2.  **Perdemos el contexto ecológico del entorno:** La cohesión barrial y la percepción de inseguridad dependen no solo de las características internas del hogar, sino de la calidad de las veredas que rodean la manzana, la presencia de vegetación urbana y la cercanía a focos delictuales.
+2.  **Perdemos el contexto ecológico del entorno (*neighborhood effects*; Sampson, 2013):** La cohesión barrial y la percepción de inseguridad dependen no solo de las características internas del hogar, sino de la calidad de las veredas que rodean la manzana, la presencia de vegetación urbana y la cercanía a focos delictuales.
+3.  **Ignoramos las oportunidades espaciales de encuentro (*setting → meeting → mating*; Small & Adler, 2019; Völker et al., 2007):** Las cualidades físicas del espacio (proximidad, equipamiento urbano como parques o plazas y barreras como grandes avenidas o autopistas) condicionan quién se encuentra con quién en la vida cotidiana y la probabilidad de formar vínculos sociales.
+4.  **Violamos el supuesto de independencia estadística (Aguinis et al., 2013):** Cuando las observaciones cercanas están correlacionadas (*dependencia espacial*), tratar cada manzana o individuo como aislado distorsiona las estimaciones. Como sintetizan **Pumain y Saint-Julien (2010)**, pensar espacialmente implica evaluar en qué medida la *localización* y la *interacción* explican la variabilidad de los fenómenos sociales.
 
 ------------------------------------------------------------------------
 
@@ -163,47 +165,61 @@ Despliega el siguiente bloque de código R para ver cómo cargamos los **`27` ba
 suppressPackageStartupMessages({
   library(tidyverse)
   library(sf)
-  library(arrow)
-  library(sfarrow)
   library(mapgl)
   library(htmltools)
   library(scales)
-  library(DT)
+  library(readxl)
+  library(shadowtext)
 })
 
 options(scipen = 999)
 
+ruta_barrios_master <- "G:/Mi unidad/research-projects/A-data-infra-rda/sig-shapes-chile/division-administrativa/LÍMITE_BARRIOS_STGO/LIMITE_BARRIOS.shp"
+ruta_censo_master   <- "G:/Mi unidad/research-projects/A-data-infra-rda/censo-chile/censo-2024/geodatos-2024/Cartografia_censo2024_Pais_Manzanas.parquet"
+
 # 1. Carga de los 27 Barrios oficiales de la comuna de Santiago y reproyección a UTM 19S (EPSG:32719)
-barrios_stgo_utm <- st_read(
-  "G:/Mi unidad/research-projects/A-data-infra-rda/sig-shapes-chile/division-administrativa/LÍMITE_BARRIOS_STGO/LIMITE_BARRIOS.shp",
-  quiet = TRUE
-) |>
-  st_transform(32719) |>
-  st_make_valid()
+if (file.exists(ruta_barrios_master)) {
+  barrios_stgo_utm <- st_read(ruta_barrios_master, quiet = TRUE) |>
+    st_transform(32719) |>
+    st_make_valid()
+} else {
+  barrios_stgo_utm <- st_read("data/barrios_santiago.gpkg", quiet = TRUE) |>
+    rename(geometry = any_of("geom")) |>
+    st_transform(32719) |>
+    st_make_valid()
+}
 
 barrios_stgo <- st_transform(barrios_stgo_utm, 4326)
 
 # 2. Carga de las 1.711 manzanas del Censo 2024 para la comuna de Santiago (CUT == 13101)
-censo_stgo_utm <- read_parquet(
-  "G:/Mi unidad/research-projects/A-data-infra-rda/censo-chile/censo-2024/geodatos-2024/Cartografia_censo2024_Pais_Manzanas.parquet"
-) |>
-  rename_with(tolower) |>
-  filter(cut == 13101) |>
-  mutate(cod_mzn = as.character(manzent)) |>
-  select(
-    cod_mzn, cut, comuna, n_per, n_hog, n_vp,
-    n_ocupado, n_desocupado, n_fuera_fuerza_trabajo,
-    prom_escolaridad18, n_analfabet,
-    n_deficit_cuantitativo, n_viv_hacinadas, n_hog_allegados, n_tenencia_arrendada_sin_contrato,
-    n_inmigrantes, n_pueblos_orig, n_afrodescendencia,
-    n_edad_60_mas, prom_edad,
-    shape
-  ) |>
-  st_as_sf(crs = 4326) |>
-  st_transform(32719) |>
-  st_make_valid() |>
+if (requireNamespace("arrow", quietly = TRUE) && file.exists(ruta_censo_master)) {
+  censo_stgo_utm <- arrow::read_parquet(ruta_censo_master) |>
+    rename_with(tolower) |>
+    filter(cut == 13101) |>
+    mutate(cod_mzn = as.character(manzent)) |>
+    select(
+      cod_mzn, cut, comuna, n_per, n_hog, n_vp,
+      n_ocupado, n_desocupado, n_fuera_fuerza_trabajo,
+      prom_escolaridad18, n_analfabet,
+      n_deficit_cuantitativo, n_viv_hacinadas, n_hog_allegados, n_tenencia_arrendada_sin_contrato,
+      n_inmigrantes, n_pueblos_orig, n_afrodescendencia,
+      n_edad_60_mas, prom_edad,
+      shape
+    ) |>
+    st_as_sf(crs = 4326) |>
+    st_transform(32719) |>
+    st_make_valid()
+} else {
+  censo_stgo_utm <- st_read("data/censo2024_santiago_manzanas.gpkg", quiet = TRUE) |>
+    rename_with(tolower) |>
+    mutate(cod_mzn = as.character(manzent)) |>
+    st_transform(32719) |>
+    st_make_valid()
+}
+
+censo_stgo_utm$area_m2 <- as.numeric(sf::st_area(censo_stgo_utm))
+censo_stgo_utm <- censo_stgo_utm |>
   mutate(
-    area_m2        = as.numeric(sf::st_area(shape)),
     area_hectareas = area_m2 / 10000,
     densidad_mzn   = if_else(area_hectareas > 0, n_per / area_hectareas, NA_real_)
   )
@@ -232,63 +248,83 @@ tibble(
 
 Una vez que nuestras capas están en el mismo sistema proyectado (`EPSG:32719`), comienza la fase de **Data Wrangling Espacial**: seleccionar subconjuntos del territorio, cruzar capas de distinta procedencia y construir indicadores limpios.
 
-### 3.1. Cruces Espaciales Seguros entre Manzanas y Barrios (`st_point_on_surface`)
+### 3.0. Integración de Fuentes Complementarias y Cruce 1-a-1 (`st_point_on_surface`)
 
-¿Cómo sabemos a cuál de los **`27` barrios de Santiago** pertenece cada una de las **`1.711` manzanas censales** si la tabla del INE no incluye la columna municipal `BARRIO`?
+Antes de filtrar o mapear, integramos las capas de la comuna de Santiago (`1.711` manzanas del Censo 2024, `27` barrios oficiales, exposición delictual/ambiental MBHT y catastro de veredas SIEDU) en un único sistema métrico (`EPSG:32719`).
 
 ::: wrangle-tip
-<strong>Lección de Data Wrangling Espacial:</strong> Si ejecutas <code>st_join(censo_stgo_utm, barrios_stgo_utm, join = st_intersects)</code> directamente entre polígonos, las manzanas cuyos bordes rozan la línea divisoria de dos barrios harán intersección con ambos y <strong>duplicarán filas en tu base censal</strong> (inflando artificialmente la población total de la comuna). La solución rigurosa consiste en extraer el <strong>punto interior garantizado (<code>st_point_on_surface</code>)</strong> de cada manzana y cruzar ese punto contra los polígonos barriales.
+<strong>Lección de Data Wrangling Espacial:</strong> Los límites de dos fuentes distintas (manzanas del INE y barrios municipales) casi nunca calzan al milímetro. Si ejecutamos <code>st_join()</code> directamente entre polígonos, basta que una manzana toque el borde de dos barrios para que <strong>se duplique en la tabla</strong> (en Santiago pasa de <code>1.711</code> a <code>1.808</code> filas: <code>97</code> duplicados). La solución es resumir cada manzana a un <strong>único punto interior (<code>st_point_on_surface()</code>)</strong> antes de cruzarla.
 :::
 
 ```{r mod3-cruces-espaciales}
+ruta_mbht_master <- "G:/Mi unidad/research-projects/A-data-infra-rda/sig-shapes-chile/MBHT_15112022/CHILE_MBHT.parquet"
+gdb_siedu_path   <- "G:/Mi unidad/research-projects/A-data-infra-rda/sig-shapes-chile/siedu-chile/Cartografia_SIEDU_1ra_medicion/20211028_CARTOGRAFIA_SIEDU_LB2018.gdb"
+
 # 1. Carga de fuentes complementarias en EPSG:32719 (CIT-MBHT y Catastro de Veredas SIEDU)
-mbht_stgo_utm <- st_read_parquet(
-  "G:/Mi unidad/research-projects/A-data-infra-rda/sig-shapes-chile/MBHT_15112022/CHILE_MBHT.parquet"
-) |>
-  rename_with(tolower) |>
-  filter(cod_com == 13101, manz_en != "RURAL") |>
-  st_as_sf(crs = 4326) |>
-  st_transform(32719) |>
-  st_make_valid()
+if (requireNamespace("sfarrow", quietly = TRUE) && file.exists(ruta_mbht_master)) {
+  mbht_stgo_utm <- sfarrow::st_read_parquet(ruta_mbht_master) |>
+    rename_with(tolower) |>
+    filter(cod_com == 13101, manz_en != "RURAL") |>
+    st_as_sf(crs = 4326) |>
+    st_transform(32719) |>
+    st_make_valid()
 
-gdb_siedu_path <- "G:/Mi unidad/research-projects/A-data-infra-rda/sig-shapes-chile/siedu-chile/Cartografia_SIEDU_1ra_medicion/20211028_CARTOGRAFIA_SIEDU_LB2018.gdb"
+  join_mbht_fn <- function(pts) {
+    st_join(pts, mbht_stgo_utm |> select(dim_seg, dim_amb), join = st_intersects) |>
+      st_drop_geometry() |>
+      group_by(cod_mzn) |>
+      summarise(across(c(dim_seg, dim_amb), ~ mean(.x, na.rm = TRUE)), .groups = "drop")
+  }
+} else {
+  mbht_df_local <- read_xlsx("data/mbht_santiago.xlsx") |>
+    rename_with(tolower) |>
+    mutate(cod_mzn = str_sub(as.character(id_manzc), end = -4)) |>
+    group_by(cod_mzn) |>
+    summarise(across(c(dim_seg, dim_amb), ~ mean(.x, na.rm = TRUE)), .groups = "drop")
 
-swalk_stgo_utm <- st_read(
-  gdb_siedu_path,
-  query = "SELECT * FROM LB2018_IS40_Calidad_Veredas WHERE CUT = 13101",
-  quiet = TRUE
-) |>
-  mutate(
-    qswalk = case_when(
-      VEREDAS == "EXCELENTE" ~ 1,
-      VEREDAS == "BUENO"     ~ 2,
-      VEREDAS == "REGULAR"   ~ 3,
-      VEREDAS == "MALO"      ~ 4,
-      VEREDAS == "NO EXISTE" ~ 5,
-      TRUE ~ NA_real_
+  join_mbht_fn <- function(pts) mbht_df_local
+}
+
+if (file.exists(gdb_siedu_path)) {
+  swalk_stgo_utm <- st_read(
+    gdb_siedu_path,
+    query = "SELECT * FROM LB2018_IS40_Calidad_Veredas WHERE CUT = 13101",
+    quiet = TRUE
+  ) |>
+    mutate(
+      qswalk = case_when(
+        VEREDAS == "EXCELENTE" ~ 1,
+        VEREDAS == "BUENO"     ~ 2,
+        VEREDAS == "REGULAR"   ~ 3,
+        VEREDAS == "MALO"      ~ 4,
+        VEREDAS == "NO EXISTE" ~ 5,
+        TRUE ~ NA_real_
+      )
+    ) |>
+    drop_na(qswalk) |>
+    st_make_valid() |>
+    st_transform(32719)
+
+  veredas_mzn_ponderada <- suppressWarnings(
+    st_intersection(
+      swalk_stgo_utm |> select(qswalk),
+      censo_stgo_utm |> select(cod_mzn)
     )
   ) |>
-  drop_na(qswalk) |>
-  st_make_valid() |>
-  st_transform(32719)
+    mutate(area_fragmento = as.numeric(st_area(Shape))) |>
+    st_drop_geometry() |>
+    group_by(cod_mzn) |>
+    summarise(
+      qswalk_pond = sum(qswalk * area_fragmento, na.rm = TRUE) / sum(area_fragmento, na.rm = TRUE),
+      .groups = "drop"
+    )
+} else {
+  veredas_mzn_ponderada <- read_csv("data/veredas_santiago_mzn.csv", show_col_types = FALSE) |>
+    mutate(cod_mzn = as.character(cod_mzn))
+}
 
-# 2. Interpolación areal ponderada por superficie de veredas SIEDU hacia manzanas Censo 2024
-veredas_mzn_ponderada <- suppressWarnings(
-  st_intersection(
-    swalk_stgo_utm |> select(qswalk),
-    censo_stgo_utm |> select(cod_mzn)
-  )
-) |>
-  mutate(area_fragmento = as.numeric(st_area(Shape))) |>
-  st_drop_geometry() |>
-  group_by(cod_mzn) |>
-  summarise(
-    qswalk_pond = sum(qswalk * area_fragmento, na.rm = TRUE) / sum(area_fragmento, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-# 3. Punto interior garantizado (st_point_on_surface) para asignar 1 barrio exacto a cada manzana
-centroides_mzn <- st_point_on_surface(censo_stgo_utm |> select(cod_mzn))
+# 2. Punto interior garantizado (st_point_on_surface) para asignar 1 barrio exacto a cada manzana
+centroides_mzn <- suppressWarnings(st_point_on_surface(censo_stgo_utm |> select(cod_mzn)))
 
 join_barrios <- st_join(
   centroides_mzn,
@@ -296,99 +332,126 @@ join_barrios <- st_join(
   join = st_intersects
 )
 
-# Rescate por vecino más cercano si algún punto cae exactamente sobre el eje de una avenida límite
 if (any(is.na(join_barrios$barrio))) {
   idx_na <- which(is.na(join_barrios$barrio))
   near_b <- st_nearest_feature(centroides_mzn[idx_na, ], barrios_stgo_utm)
   join_barrios$barrio[idx_na] <- barrios_stgo_utm$BARRIO[near_b]
 }
 
-join_mbht <- st_join(
-  centroides_mzn,
-  mbht_stgo_utm |> select(dim_seg, dim_amb),
-  join = st_intersects
-) |>
-  st_drop_geometry() |>
-  group_by(cod_mzn) |>
-  summarise(across(c(dim_seg, dim_amb), ~ mean(.x, na.rm = TRUE)), .groups = "drop")
+join_mbht <- join_mbht_fn(centroides_mzn)
 
-# Unimos el barrio asignado al objeto en EPSG:32719
-censo_stgo_utm <- censo_stgo_utm |>
+# Unimos el barrio asignado al objeto en EPSG:32719 (mantenemos censo_stgo_utm puro sin barrio para demo 3.2)
+mzn_stgo_utm <- censo_stgo_utm |>
   left_join(st_drop_geometry(join_barrios), by = "cod_mzn") |>
   left_join(join_mbht, by = "cod_mzn") |>
-  left_join(veredas_mzn_ponderada, by = "cod_mzn")
+  left_join(veredas_mzn_ponderada, by = "cod_mzn") |>
+  mutate(
+    n_pea         = n_ocupado + n_desocupado,
+    pct_desempleo = if_else(n_pea > 0, (n_desocupado / n_pea) * 100, NA_real_)
+  )
 ```
 
 ------------------------------------------------------------------------
 
-### 3.2. Cómo Seleccionar y Filtrar Polígonos: Atributos vs. Predicados Espaciales
+### 3.1. Selección y Filtrado por Atributos (`dplyr` sobre objetos `sf`)
 
-En el análisis diario, un investigador necesita **recortar o seleccionar subconjuntos de polígonos** bajo dos lógicas complementarias (Fernández-Casal, Cap. 2.2.2 y 2.4.2):
+Como un objeto `sf` es también un `data.frame`, acepta directamente los verbos de `dplyr` (`filter`, `select`, `mutate`, `group_by`, `summarise`), **conservando automáticamente la geometría de cada polígono**. El siguiente gráfico selecciona las manzanas de cuatro barrios emblemáticos (**Yungay**, **San Borja**, **Parque Almagro** y **Matta Sur**):
 
-1.  **Filtrado por Atributos (`dplyr::filter`):** Seleccionamos filas según condiciones lógicas sobre la tabla de datos (ej. `barrio == "MATTA SUR"`, `n_per == 0` o `densidad_mzn > 400`).
-2.  **Filtrado Espacial por Geometría (`sf::st_filter`, `st_buffer`, `st_crop`):** Seleccionamos los polígonos de una capa `x` que cumplen una relación topológica con otra geometría `y` (`st_intersects`, `st_within`, `st_touches`).
+```{r mod3-ejemplo-filtro-atributos, fig.width=9.2, fig.height=5.2}
+barrios_foco <- c("YUNGAY", "SAN BORJA", "PARQUE ALMAGRO", "MATTA SUR")
+mzn_foco <- mzn_stgo_utm |> filter(barrio %in% barrios_foco)
+barrios_hl <- barrios_stgo_utm |> filter(BARRIO %in% barrios_foco)
 
-Veamos un ejemplo práctico y visual: supongamos que queremos estudiar el **Barrio Huemul** y seleccionar automáticamente: - **(A)** Las manzanas que están **dentro del Barrio Huemul** (`barrio == "HUEMUL"`). - **(B)** Todas las manzanas de barrios vecinos que se encuentran en un **anillo (buffer) de `400` metros** alrededor del perímetro de Huemul (`st_buffer(dist = 400)` + `st_filter()`).
-
-```{r mod3-ejemplo-filtro-buffer, fig.width=9.5, fig.height=5.2}
-# 1. Seleccionar el polígono del Barrio Huemul en EPSG:32719 (metros)
-poligono_huemul <- barrios_stgo_utm |> filter(BARRIO == "HUEMUL")
-
-# 2. Crear un anillo/buffer de 400 metros exactos en torno al Barrio Huemul
-buffer_huemul_400m <- st_buffer(poligono_huemul, dist = 400)
-
-# 3. Filtrado espacial con st_filter(): manzanas de Santiago que intersectan el buffer de 400m
-mzn_seleccion_espacial <- censo_stgo_utm |>
-  st_filter(y = buffer_huemul_400m, .predicate = st_intersects) |>
-  mutate(
-    zona_seleccion = case_when(
-      barrio == "HUEMUL" & n_per > 0  ~ "1. Manzana Habitada dentro de Barrio Huemul",
-      barrio == "HUEMUL" & n_per == 0 ~ "2. Manzana sin Habitantes (n_per = 0) en Huemul",
-      n_per > 0                       ~ "3. Manzana Vecina en Buffer de 400m (Habitada)",
-      TRUE                            ~ "4. Manzana Vecina en Buffer de 400m (Sin Habitantes)"
-    )
-  )
-
-# 4. Visualización estática con ggplot2::geom_sf() del resultado de la selección espacial
 ggplot() +
-  geom_sf(
-    data  = mzn_seleccion_espacial,
-    aes(fill = zona_seleccion),
-    color = "white",
-    linewidth = 0.25
-  ) +
-  geom_sf(
-    data      = buffer_huemul_400m,
-    fill      = NA,
-    color     = "#1d4ed8",
-    linetype  = "dashed",
-    linewidth = 0.9
-  ) +
-  geom_sf(
-    data      = poligono_huemul,
-    fill      = NA,
-    color     = "#0f172a",
-    linewidth = 1.1
+  geom_sf(data = barrios_stgo_utm, fill = "#f1f5f9", color = "#cbd5e1", linewidth = 0.35) +
+  geom_sf(data = mzn_foco, aes(fill = barrio), color = "white", linewidth = 0.14) +
+  geom_sf(data = barrios_hl, fill = NA, color = "#0f172a", linewidth = 0.6) +
+  shadowtext::geom_shadowtext(
+    data = barrios_hl,
+    aes(label = BARRIO, geometry = geometry),
+    stat = "sf_coordinates",
+    color = "#0f172a", bg.color = "white", bg.r = 0.15, size = 3.2, fontface = "bold"
   ) +
   scale_fill_manual(
     values = c(
-      "1. Manzana Habitada dentro de Barrio Huemul"        = "#ea580c",
-      "2. Manzana sin Habitantes (n_per = 0) en Huemul"    = "#fbbf24",
-      "3. Manzana Vecina en Buffer de 400m (Habitada)"     = "#94a3b8",
-      "4. Manzana Vecina en Buffer de 400m (Sin Habitantes)" = "#e2e8f0"
+      "YUNGAY"         = "#2563eb",
+      "SAN BORJA"      = "#16a34a",
+      "PARQUE ALMAGRO" = "#f59e0b",
+      "MATTA SUR"      = "#e11d48"
     ),
-    name = "Categoría de Selección (EDA)"
+    name = "Barrio seleccionado"
   ) +
   labs(
-    title    = "Selección Espacial de Polígonos: Barrio Huemul y Buffer de Influencia de 400 metros",
-    subtitle = "Borde negro continuo: límite Barrio Huemul | Línea azul segmentada: st_buffer(dist = 400) en EPSG:32719",
+    title    = "Selección por Atributos (dplyr::filter): 4 Barrios de Santiago",
+    subtitle = paste0(nrow(mzn_foco), " manzanas seleccionadas sobre un total comunal de 1.711"),
     caption  = "Fuente: Elaboración propia (NUMIC) sobre Censo 2024 (INE) y Límite de Barrios (IMS)."
   ) +
-  theme_void(base_size = 12) +
+  theme_void(base_size = 11.5) +
   theme(
-    plot.title    = element_text(face = "bold", size = 13, margin = margin(b = 4)),
-    plot.subtitle = element_text(size = 10.5, color = "#475569", margin = margin(b = 8)),
-    legend.position = "right"
+    plot.title      = element_text(face = "bold", size = 13, margin = margin(b = 4)),
+    plot.subtitle   = element_text(size = 10, color = "#475569", margin = margin(b = 8)),
+    legend.position = "bottom"
+  )
+```
+
+------------------------------------------------------------------------
+
+### 3.2. Filtrado Espacial por Geometría (`st_filter`, `st_crop` y `st_buffer`)
+
+Cuando la base censal **no incluye** una columna con el nombre del barrio —algo habitual en capas oficiales del INE—, no podemos usar `dplyr::filter()`. En su lugar, filtramos por **relación espacial**: conservamos solo las manzanas cuya geometría coincide con un área de referencia (un polígono de barrio, un recorte rectangular `st_crop` o un radio en metros `st_buffer`, siempre en `EPSG:32719`).
+
+Veamos este ejemplo práctico sobre el **Barrio San Borja** y las manzanas vecinas capturadas dentro de un **buffer de `300` metros**:
+
+```{r mod3-ejemplo-filtro-buffer, fig.width=9.2, fig.height=5.2}
+# 1. Seleccionar el polígono del Barrio San Borja en EPSG:32719 (metros)
+poly_sb <- barrios_stgo_utm |> filter(BARRIO == "SAN BORJA")
+
+# 2. Crear un anillo/buffer de 300 metros exactos en torno a San Borja y una caja de recorte (st_crop)
+buf_300 <- st_buffer(poly_sb, dist = 300)
+caja_sb <- st_bbox(st_buffer(poly_sb, dist = 460))
+
+# 3. Filtrado espacial con st_filter() sobre la capa censal sin atributo de barrio
+mzn_entorno <- suppressWarnings(censo_stgo_utm |> st_crop(caja_sb))
+mzn_entorno <- mzn_entorno |>
+  mutate(
+    en_sb  = lengths(st_intersects(mzn_entorno, poly_sb)) > 0,
+    en_buf = lengths(st_intersects(mzn_entorno, buf_300)) > 0,
+    clase  = case_when(
+      en_sb  ~ "1. Dentro de Barrio San Borja",
+      en_buf ~ "2. Vecina capturada en buffer 300 m",
+      TRUE   ~ "3. Fuera del buffer de selección"
+    )
+  )
+
+barrios_ctx <- suppressWarnings(barrios_stgo_utm |> st_crop(caja_sb))
+
+# 4. Visualización estática con ggplot2::geom_sf()
+ggplot() +
+  geom_sf(data = mzn_entorno, aes(fill = clase), color = "white", linewidth = 0.25) +
+  geom_sf(data = barrios_ctx, fill = NA, color = "#64748b", linewidth = 0.4, linetype = "dotted") +
+  geom_sf(data = buf_300, fill = NA, color = "#1d4ed8", linetype = "dashed", linewidth = 0.95) +
+  geom_sf(data = poly_sb, fill = NA, color = "#0f172a", linewidth = 1.1) +
+  scale_fill_manual(
+    values = c(
+      "1. Dentro de Barrio San Borja"        = "#16a34a",
+      "2. Vecina capturada en buffer 300 m"  = "#fb923c",
+      "3. Fuera del buffer de selección"     = "#e2e8f0"
+    ),
+    name = "Selección espacial (st_filter)"
+  ) +
+  labs(
+    title    = "Selección Espacial de Polígonos: Barrio San Borja y Buffer de 300 metros",
+    subtitle = paste0(
+      sum(mzn_entorno$en_sb), " manzanas en San Borja + ",
+      sum(!mzn_entorno$en_sb & mzn_entorno$en_buf), " manzanas vecinas dentro de 300 m (línea azul)"
+    ),
+    caption  = "Borde negro: límite Barrio San Borja | Línea azul segmentada: st_buffer(dist = 300) en EPSG:32719."
+  ) +
+  theme_void(base_size = 11.5) +
+  theme(
+    plot.title      = element_text(face = "bold", size = 13, margin = margin(b = 4)),
+    plot.subtitle   = element_text(size = 10, color = "#475569", margin = margin(b = 8)),
+    legend.position = "bottom"
   )
 ```
 
@@ -427,7 +490,7 @@ Veamos en vivo el diagnóstico de manzanas habitadas vs. deshabitadas a través 
 
 ```{r mod4-diagnostico-ceros-tabla}
 # Tabla diagnóstica de manzanas habitadas vs. sin habitantes (n_per == 0) por barrio
-diag_poblamiento_barrios <- censo_stgo_utm |>
+diag_poblamiento_barrios <- mzn_stgo_utm |>
   st_drop_geometry() |>
   group_by(barrio) |>
   summarise(
@@ -442,25 +505,32 @@ diag_poblamiento_barrios <- censo_stgo_utm |>
   ) |>
   arrange(desc(pct_sin_habitantes))
 
-datatable(
-  diag_poblamiento_barrios,
-  rownames = FALSE,
-  colnames = c(
-    "Barrio Oficial (27)", "Total Manzanas", "Manzanas Habitadas",
-    "Manzanas sin Hab. (n_per = 0)", "% Manzanas sin Hab.",
-    "Población Residente", "Viviendas (n_vp)", "Densidad Media (hab/ha)"
-  ),
-  caption = "Tabla 2. Diagnóstico EDA de manzanas con y sin habitantes residentes en los 27 barrios de Santiago.",
-  options = list(pageLength = 10, scrollX = TRUE, dom = "tip")
-)
+if (requireNamespace("DT", quietly = TRUE)) {
+  DT::datatable(
+    diag_poblamiento_barrios,
+    rownames = FALSE,
+    colnames = c(
+      "Barrio Oficial (27)", "Total Manzanas", "Manzanas Habitadas",
+      "Manzanas sin Hab. (n_per = 0)", "% Manzanas sin Hab.",
+      "Población Residente", "Viviendas (n_vp)", "Densidad Media (hab/ha)"
+    ),
+    caption = "Tabla 2. Diagnóstico EDA de manzanas con y sin habitantes residentes en los 27 barrios de Santiago.",
+    options = list(pageLength = 10, scrollX = TRUE, dom = "tip")
+  )
+} else {
+  knitr::kable(
+    diag_poblamiento_barrios,
+    caption = "Tabla 2. Diagnóstico EDA de manzanas con y sin habitantes residentes en los 27 barrios de Santiago."
+  )
+}
 ```
 
 Observa en la tabla anterior cómo barrios parque o institucionales como **Parque O'Higgins (`93,0%` de manzanas sin residentes)**, **Quinta Normal (`80,4%`)**, **Club Hípico** o **Centro Histórico** concentran gran cantidad de polígonos no residenciales, mientras que barrios netamente habitacionales como **Huemul** o **Bogotá** tienen casi todas sus manzanas habitadas.
 
-Visualicemos ahora este diagnóstico en un **mapa estático (`ggplot2::geom_sf`)** sobre toda la comuna de Santiago:
+Visualicemos este diagnóstico primero a escala comunal y luego con un acercamiento a **Parque Almagro y San Borja** (`47` de `138` manzanas sin residentes):
 
 ```{r mod4-mapa-estatico-ceros, fig.width=10, fig.height=6.2}
-censo_diag_sf <- censo_stgo_utm |>
+censo_diag_sf <- mzn_stgo_utm |>
   mutate(
     categoria_eda = case_when(
       n_per == 0 & n_vp == 0 ~ "1. Cero Estructural: Sin residentes ni viviendas (Parque / Equipamiento / Oficina)",
@@ -506,9 +576,98 @@ ggplot() +
   )
 ```
 
+```{r mod4-zoom-almagro-sanborja, fig.width=8.8, fig.height=5.2}
+almagro_sb <- mzn_stgo_utm |>
+  filter(barrio %in% c("PARQUE ALMAGRO", "SAN BORJA")) |>
+  mutate(
+    estado_pob = if_else(n_per > 0, "Habitada (n_per > 0)", "Sin residentes (n_per == 0)")
+  )
+
+barrios_asb <- barrios_stgo_utm |> filter(BARRIO %in% c("PARQUE ALMAGRO", "SAN BORJA"))
+esc_con_ceros <- mean(almagro_sb$prom_escolaridad18, na.rm = TRUE)
+esc_sin_ceros <- mean(if_else(almagro_sb$n_per > 0 & almagro_sb$prom_escolaridad18 > 0,
+                              almagro_sb$prom_escolaridad18, NA_real_), na.rm = TRUE)
+
+ggplot() +
+  geom_sf(data = almagro_sb, aes(fill = estado_pob), color = "white", linewidth = 0.25) +
+  geom_sf(data = barrios_asb, fill = NA, color = "#0f172a", linewidth = 0.85) +
+  shadowtext::geom_shadowtext(
+    data = barrios_asb,
+    aes(label = BARRIO, geometry = geometry),
+    stat = "sf_coordinates",
+    color = "#0f172a", bg.color = "white", bg.r = 0.16, size = 3.5, fontface = "bold"
+  ) +
+  scale_fill_manual(
+    values = c("Habitada (n_per > 0)" = "#cbd5e1", "Sin residentes (n_per == 0)" = "#e11d48"),
+    name = "Condición Censal (EDA)"
+  ) +
+  labs(
+    title    = "Zoom Micro-Territorial: Manzanas sin Habitantes en Parque Almagro y San Borja",
+    subtitle = paste0(
+      "Escolaridad media con ceros: ", round(esc_con_ceros, 1),
+      " años vs. filtrando n_per > 0: ", round(esc_sin_ceros, 1), " años"
+    ),
+    caption  = paste0(sum(almagro_sb$n_per == 0), " manzanas sin residentes de ", nrow(almagro_sb), " totales.")
+  ) +
+  theme_void(base_size = 11.5) +
+  theme(
+    plot.title      = element_text(face = "bold", size = 12.5, margin = margin(b = 4)),
+    plot.subtitle   = element_text(size = 10, color = "#be123c", face = "bold", margin = margin(b = 8)),
+    legend.position = "bottom"
+  )
+```
+
 ------------------------------------------------------------------------
 
-### 4.2. Problema 2: Inestabilidad por Pequeños Denominadores y Asimetría Estadística
+### 4.2. Problema 2: Cruces Espaciales en Bordes de Avenida (`st_point_on_surface`)
+
+Los límites de dos fuentes distintas (manzanas del INE y barrios municipales) casi nunca calzan al milímetro. Si usamos `st_join()` directamente entre polígonos, basta que una manzana toque el borde de dos barrios para que **se duplique en la tabla** (en Santiago pasa de `1.711` a `1.808` filas: `97` manzanas duplicadas). Al resumir cada manzana a un **único punto interior** con `st_point_on_surface()`, garantizamos una asignación 1-a-1.
+
+El siguiente ejemplo sobre **Barrio Matta Sur** (`69` manzanas propias) evidencia cómo un `st_join()` directo con `st_intersects` atrapa **`76` manzanas** e incluye **`11` manzanas de borde** que tocan simultáneamente 2 barrios, mientras `st_point_on_surface()` asegura la asignación 1-a-1:
+
+```{r mod4-ejemplo-bordes-mattasur, fig.width=8.8, fig.height=5.2}
+ms_poly <- barrios_stgo_utm |> filter(BARRIO == "MATTA SUR")
+mzn_ms_int <- mzn_stgo_utm |> st_filter(ms_poly, .predicate = st_intersects)
+n_toca <- lengths(st_intersects(mzn_ms_int, barrios_stgo_utm))
+
+mzn_ms_int <- mzn_ms_int |>
+  mutate(
+    tipo_cruce = if_else(
+      n_toca > 1,
+      "Toca >= 2 barrios (se duplicaría con st_join directo)",
+      "100% interior (sin conflicto)"
+    )
+  )
+
+pts_ms <- suppressWarnings(st_point_on_surface(mzn_ms_int |> filter(barrio == "MATTA SUR")))
+
+ggplot() +
+  geom_sf(data = mzn_ms_int, aes(fill = tipo_cruce), color = "white", linewidth = 0.25) +
+  geom_sf(data = ms_poly, fill = NA, color = "#0f172a", linewidth = 1.0) +
+  geom_sf(data = pts_ms, color = "#1d4ed8", size = 1.6) +
+  scale_fill_manual(
+    values = c(
+      "Toca >= 2 barrios (se duplicaría con st_join directo)" = "#fbbf24",
+      "100% interior (sin conflicto)"                         = "#e2e8f0"
+    ),
+    name = "Cruce polígono-a-polígono"
+  ) +
+  labs(
+    title    = "Barrio Matta Sur: Manzanas de Borde vs. Punto Interior (st_point_on_surface)",
+    subtitle = paste0(sum(n_toca > 1), " manzanas amarillas tocan >= 2 barrios; ", nrow(pts_ms), " puntos azules quedan dentro de Matta Sur"),
+    caption  = "Fuente: Elaboración propia (NUMIC) sobre Censo 2024 (INE) y Límite de Barrios (IMS)."
+  ) +
+  theme_void(base_size = 11.5) +
+  theme(
+    plot.title      = element_text(face = "bold", size = 12.5, margin = margin(b = 4)),
+    plot.subtitle   = element_text(size = 10, color = "#475569", margin = margin(b = 8)),
+    legend.position = "bottom"
+  )
+```
+
+------------------------------------------------------------------------
+
+### 4.3. Problema 3: Inestabilidad por Pequeños Denominadores y Asimetría Estadística
 
 Siguiendo la pauta de **Fernández-Casal (Cap. 2.5)**, el segundo paso del EDA consiste en examinar la distribución univariante de nuestras variables antes de mapearlas.
 
@@ -521,7 +680,7 @@ Observa cómo cambia el diagnóstico estadístico y cómo se comporta la distrib
 
 ```{r mod4-eda-distribucion, fig.width=9.5, fig.height=4.2}
 # Construcción limpia de los indicadores observados cuidando denominadores > 0
-mzn_eda_vars <- censo_stgo_utm |>
+mzn_eda_vars <- mzn_stgo_utm |>
   mutate(
     manzana_habitada      = n_per > 0,
     n_pea                 = n_ocupado + n_desocupado,
@@ -569,7 +728,7 @@ mzn_eda_vars |>
 
 ------------------------------------------------------------------------
 
-### 4.3. Tratamiento de `NA` Espaciales: Estadística Observada vs. Continuidad Visual (`st_nearest_feature`)
+### 4.4. Tratamiento de `NA` Espaciales: Estadística Observada vs. Continuidad Visual (`st_nearest_feature`)
 
 Una vez diagnosticadas las `419` manzanas sin habitantes (`n_per == 0`), ¿cómo debemos tratarlas cuando construimos nuestras cartografías?
 
@@ -668,7 +827,7 @@ Llegamos al corazón visual del taller: cómo transformar nuestra base espacial 
 
 ### 5.1. Cartografía Estática Reproducible (`ggplot2::geom_sf`)
 
-En R, `ggplot2::geom_sf()` permite construir mapas coropléticos estáticos de alta precisión combinando múltiples capas vectoriales (polígonos de manzanas + bordes de los 27 barrios + etiquetas). Veamos cómo representar estáticamente la **Geografía de la Desigualdad Educativa (Años de Escolaridad)** en Santiago:
+En R, `ggplot2::geom_sf()` permite construir mapas coropléticos estáticos de alta precisión combinando múltiples capas vectoriales (polígonos de manzanas + bordes de los 27 barrios + etiquetas). Veamos primero la **Geografía de la Desigualdad Educativa (Años de Escolaridad)** en toda la comuna y luego un zoom al **Barrio Yungay** (desocupación por manzana manteniendo en gris las manzanas sin residentes):
 
 ```{r mod5-mapa-estatico-escolaridad, fig.width=10, fig.height=6.2}
 cortes_esc_q <- quantile(mzn_stgo_sf$prom_escolaridad18, probs = c(0.02, 0.98), na.rm = TRUE)
@@ -705,9 +864,68 @@ ggplot() +
   )
 ```
 
+```{r mod5-mapa-estatico-yungay, fig.width=9.0, fig.height=5.4}
+yungay_mzn <- mzn_stgo_utm |> filter(barrio == "YUNGAY")
+yungay_lim <- barrios_stgo_utm |> filter(BARRIO == "YUNGAY")
+
+ggplot() +
+  geom_sf(data = yungay_mzn, aes(fill = pct_desempleo), color = "white", linewidth = 0.16) +
+  geom_sf(data = yungay_lim, fill = NA, color = "#0f172a", linewidth = 0.75) +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1,
+    limits = c(0, 18),
+    oob = scales::squish,
+    na.value = "#cbd5e1",
+    name = "Desocupación (%)\n(Gris = sin PEA / NA)"
+  ) +
+  labs(
+    title    = "Tasa de Desocupación por Manzana en Barrio Yungay (Censo 2024)",
+    subtitle = paste0(
+      sum(!is.na(yungay_mzn$pct_desempleo)), " manzanas con PEA > 0 | ",
+      sum(is.na(yungay_mzn$pct_desempleo)), " manzanas sin PEA en gris (equipamientos y espacios no residenciales)"
+    ),
+    caption  = "Fuente: Elaboración propia (NUMIC) sobre Censo 2024 (INE) en EPSG:32719."
+  ) +
+  theme_void(base_size = 11.5) +
+  theme(
+    plot.title      = element_text(face = "bold", size = 12.5, margin = margin(b = 4)),
+    plot.subtitle   = element_text(size = 9.5, color = "#475569", margin = margin(b = 8)),
+    legend.position = "right"
+  )
+```
+
 ------------------------------------------------------------------------
 
-### 5.2. Cartografía Interactiva con Tooltip Multicapa (`mapgl`): Explorando la Desigualdad, la Inseguridad y la Cohesión Social
+### 5.2. Exploración Interactiva Rápida con `mapgl::maplibre_view()`
+
+Antes de programar un visor multicapa completo, la función **`maplibre_view()`** del paquete `mapgl` permite transformar un objeto `sf` (en `EPSG:4326`) en un mapa interactivo WebGL con leyenda y popup automático en **una sola línea de código**:
+
+```{r mod5-maplibre-view}
+mzn_foco_web <- mzn_stgo_sf |>
+  filter(
+    barrio %in% c("YUNGAY", "SAN BORJA", "PARQUE ALMAGRO", "MATTA SUR"),
+    manzana_habitada
+  ) |>
+  mutate(
+    escolaridad_18 = round(prom_escolaridad18, 1),
+    desempleo_pct  = round(pct_desempleo, 1)
+  ) |>
+  select(cod_mzn, barrio, n_per, escolaridad_18, desempleo_pct)
+
+mzn_foco_web |>
+  st_transform(4326) |>
+  maplibre_view(
+    column = "escolaridad_18",
+    palette = viridisLite::viridis,
+    legend_position = "bottom-right",
+    height = "480px"
+  )
+```
+
+------------------------------------------------------------------------
+
+### 5.3. Cartografía Interactiva con Tooltip Multicapa (`mapgl::maplibre()`): Explorando la Desigualdad, la Inseguridad y la Cohesión Social
 
 El mapa estático muestra el patrón macro-urbano (la clara gradiente centro-oriente de mayor escolaridad frente al sector pericentral sur y poniente), pero **no nos permite interrogar qué ocurre en una manzana específica**.
 
@@ -811,7 +1029,7 @@ mzn_mapa_eda <- mzn_stgo_sf |>
       "</div>"
     )
   ) |>
-  select(cod_mzn, es_habitada_num, tooltip_html, shape)
+  select(cod_mzn, es_habitada_num, tooltip_html)
 
 crear_visor_tooltip_stgo(
   sf_data        = mzn_mapa_eda,
@@ -855,7 +1073,7 @@ mzn_mapa_viv <- mzn_stgo_sf |>
       "</div>"
     )
   ) |>
-  select(cod_mzn, pct_deficit_cuant, tooltip_html, shape)
+  select(cod_mzn, pct_deficit_cuant, tooltip_html)
 
 cortes_viv <- as.numeric(quantile(mzn_mapa_viv$pct_deficit_cuant, probs = c(0.02, 0.50, 0.98), na.rm = TRUE))
 
@@ -899,7 +1117,7 @@ mzn_mapa_seg <- mzn_stgo_sf |>
       "</div>"
     )
   ) |>
-  select(cod_mzn, ind_inseguridad_del, tooltip_html, shape)
+  select(cod_mzn, ind_inseguridad_del, tooltip_html)
 
 crear_visor_tooltip_stgo(
   sf_data        = mzn_mapa_seg,
@@ -941,7 +1159,7 @@ mzn_mapa_amb <- mzn_stgo_sf |>
       "</div>"
     )
   ) |>
-  select(cod_mzn, ind_disconfort_amb, tooltip_html, shape)
+  select(cod_mzn, ind_disconfort_amb, tooltip_html)
 
 cortes_amb <- as.numeric(quantile(mzn_mapa_amb$ind_disconfort_amb, probs = c(0.02, 0.50, 0.98), na.rm = TRUE))
 

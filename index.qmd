@@ -17,8 +17,8 @@ Este curso constituye el **primer eslabón formativo** antes de pasar al diseño
 :::
 
 <p style="margin-top: 1.4rem; margin-bottom: 1.6rem;">
-  <a href="carto-social_report.qmd" class="btn btn-primary" role="button" style="margin-right: 0.6rem;">📘 Ir al Manual del Taller (`carto-social_report`)</a>
-  <a href="carto-social_slide.qmd" class="btn btn-outline-primary" role="button" target="_blank">🖥️ Abrir Presentación de Cátedra (`carto-social_slide`)</a>
+  <a href="carto-social_slide.qmd" class="btn btn-primary" role="button" target="_blank" style="margin-right: 0.6rem;">🖥️ Abrir Presentación de Cátedra (`carto-social_slide`)</a>
+  <a href="carto-social_practico.qmd" class="btn btn-outline-primary" role="button">💻 Ir a la Sesión Práctica en R (`carto-social_practico`)</a>
 </p>
 
 ---
