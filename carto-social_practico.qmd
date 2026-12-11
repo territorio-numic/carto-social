@@ -28,23 +28,23 @@ El objetivo de este ejercicio práctico es **cargar, comprender, limpiar (*data 
 
 > **Censo de Población y Vivienda 2024 (INE):** cartografía censal a nivel de manzana (`1.711` manzanas de Santiago) con variables demográficas y laborales.
 
-```
+```         
 data/censo2024_santiago_manzanas.gpkg
 ```
 
 > **Límite Oficial de Barrios (Ilustre Municipalidad de Santiago):** división administrativa de los `27` barrios de la comuna (`YUNGAY`, `MATTA SUR`, `SAN BORJA`, `PARQUE ALMAGRO`, etc.).
 
-```
+```         
 data/barrios_santiago.gpkg
 ```
 
 > **Matriz de Bienestar Humano Territorial (MBHT – CIT):** índice territorial de seguridad en el espacio público (`dim_seg`) a nivel de manzana.
 
-```
+```         
 data/mbht_santiago.xlsx
 ```
 
----
+------------------------------------------------------------------------
 
 # 1. Librerías y carga de datos
 
@@ -60,7 +60,6 @@ pacman::p_load(
   sjmisc,      # tablas rápidas de frecuencia para explorar variables (frq)
   sf,          # manejo estándar de datos espaciales vectoriales (Simple Features)
   mapgl,       # mapas interactivos WebGL rápidos (maplibre_view)
-  leaflet,     # mapas interactivos clásicos en HTML
   shadowtext   # etiquetas de texto con borde/halo blanco para mapas estáticos
 )
 ```
@@ -90,7 +89,7 @@ unique(st_geometry_type(geom_mzn_stgo))   # tipo de geometría almacenada en cad
 glimpse(geom_mzn_stgo)
 ```
 
----
+------------------------------------------------------------------------
 
 # 2. Comprender la base espacial y asignar barrios
 
@@ -113,34 +112,27 @@ mzn_utm <- geom_mzn_stgo |>
 # Obtener un único punto interior por manzana para evitar duplicados en bordes de avenida
 pts_mzn <- suppressWarnings(st_point_on_surface(mzn_utm |> select(cod_mzn)))
 
-# Cruzar cada punto interior contra los polígonos de los 27 barrios
+# Cruzar cada punto interior contra los polígonos de los 27 barrios (vecino más cercano)
+# Usar st_nearest_feature asigna las 1.711 manzanas en un solo paso sin dejar valores NA en bordes
 cruce_barrios <- st_join(
   pts_mzn,                                      # puntos interiores de las 1.711 manzanas
   barrios_utm |> select(barrio = BARRIO),       # conservamos solo el nombre del barrio
-  join = st_intersects                          # predicado espacial: punto dentro de polígono
+  join = st_nearest_feature                     # asigna cada punto al barrio que lo contiene o más cercano
 )
-
-# Si algún punto quedó justo sobre el borde externo, asignarlo al barrio más cercano
-if (any(is.na(cruce_barrios$barrio))) {
-  idx_na <- which(is.na(cruce_barrios$barrio)) # detectar filas sin barrio asignado
-  cruce_barrios$barrio[idx_na] <- barrios_utm$BARRIO[
-    st_nearest_feature(pts_mzn[idx_na, ], barrios_utm) # vecino más cercano en metros
-  ]
-}
 
 # Unir el nombre del barrio a las manzanas (el objeto sf siempre va primero en left_join)
 mzn_utm <- mzn_utm |>
   left_join(st_drop_geometry(cruce_barrios), by = "cod_mzn") # quitamos geometría al RHS
 ```
 
----
+------------------------------------------------------------------------
 
 # 3. Data Wrangling simple a nivel de manzana
 
 Antes de graficar o promediar indicadores, debemos detectar dos situaciones clásicas en datos censales urbanos:
 
-1. **Manzanas sin habitantes (`n_per == 0`):** corresponden a parques, hospitales, ministerios o manzanas comerciales.
-2. **Denominadores iguales a cero al calcular tasas:** si dividimos `n_desocupado / (n_ocupado + n_desocupado)` en manzanas sin población económicamente activa (`PEA == 0`), R generará `NaN` (`0 / 0`).
+1.  **Manzanas sin habitantes (`n_per == 0`):** corresponden a parques, hospitales, ministerios o manzanas comerciales.
+2.  **Denominadores iguales a cero al calcular tasas:** si dividimos `n_desocupado / (n_ocupado + n_desocupado)` en manzanas sin población económicamente activa (`PEA == 0`), R generará `NaN` (`0 / 0`).
 
 ```{r data-wrangle-mzn}
 # 1. Revisar cuántas manzanas de Santiago tienen habitantes vs. cero habitantes
@@ -149,15 +141,15 @@ mzn_utm |>
   count(manzana_habitada = n_per > 0, name = "n_manzanas") |> # contar TRUE vs FALSE
   mutate(porcentaje = round(n_manzanas / sum(n_manzanas) * 100, 1)) # calcular porcentaje
 
-# 2. Filtrar manzanas habitadas y calcular porcentaje de desempleados evitando dividir por 0
+# 2. Calcular porcentaje de desempleados SIN eliminar manzanas con 0 habitantes de la base
+# Omitimos los ceros en el cálculo usando NA_real_ para no perder polígonos en los mapas
 mzn_limpia_utm <- mzn_utm |>
-  filter(n_per > 0) |> # conservar solo manzanas con población residente (1.292 manzanas)
   mutate(
     n_pea = n_ocupado + n_desocupado, # población económicamente activa por manzana
     pct_desempleo = if_else(
-      n_pea > 0,                      # condición: verificar que el denominador sea > 0
+      n_per > 0 & n_pea > 0,          # condición: solo calcular donde hay habitantes y PEA > 0
       (n_desocupado / n_pea) * 100,   # cálculo del porcentaje de desocupación
-      NA_real_                        # si n_pea == 0, asignar NA explícito (no 0 ni NaN)
+      NA_real_                        # omitir ceros en el cálculo (NA) sin borrar la manzana
     )
   )
 
@@ -177,7 +169,7 @@ data_stgo_mzn <- mzn_limpia_utm |>
 summary(data_stgo_mzn$pct_desempleo) # resumen estadístico de % desempleo por manzana
 ```
 
----
+------------------------------------------------------------------------
 
 # 4. Visualización a nivel micro (Manzana)
 
@@ -191,7 +183,7 @@ data_stgo_mzn |>
   filter(barrio == "YUNGAY") |>       # seleccionar un barrio específico por atributo
   ggplot() +                          # iniciar lienzo ggplot
   geom_sf(fill = "#e2e8f0", color = "#0f172a", linewidth = 0.25) + # dibujar polígonos
-  labs(title = "Manzanas habitadas del Barrio Yungay (Santiago)") + # título del mapa
+  labs(title = "Manzanas del Barrio Yungay (Santiago)") + # título del mapa
   theme_minimal()                     # aplicar un tema visual limpio
 ```
 
@@ -210,16 +202,20 @@ data_stgo_mzn |>
 Ahora coloreamos cada manzana según el **porcentaje de desocupación (`pct_desempleo`)** y el **índice de seguridad (`dim_seg`)**. Comparamos la versión estática (`ggplot2`) y la interactiva (`maplibre_view`).
 
 ```{r map-mzn-2}
-# 1. Mapa estático del % de desempleo por manzana en Barrio Matta Sur
+# 1. Mapa estático del % de desempleo por manzana en Barrio Matta Sur (conservando manzanas con NA en gris)
 data_stgo_mzn |>
   filter(barrio == "MATTA SUR") |>              # filtrar manzanas de Matta Sur
   ggplot() +                                    # iniciar gráfico
   geom_sf(aes(fill = pct_desempleo), color = "white", linewidth = 0.2) + # rellenar por tasa
-  scale_fill_viridis_c(option = "D", name = "% Desempleo") + # paleta perceptualmente uniforme
+  scale_fill_viridis_c(
+    option = "D",
+    na.value = "#cbd5e1",                       # mostrar en gris manzanas sin PEA o sin residentes
+    name = "% Desempleo"
+  ) +
   labs(title = "Desocupación por manzana en Barrio Matta Sur (Censo 2024)") + # título
   theme_minimal()                               # tema minimalista
 
-# 2. Mapa estático del % de desempleo en toda la comuna de Santiago (manzanas habitadas)
+# 2. Mapa estático del % de desempleo en toda la comuna de Santiago (las 1.711 manzanas)
 data_stgo_mzn |>
   ggplot() +                                    # iniciar gráfico comunal
   geom_sf(aes(fill = pct_desempleo), color = NA) + # quitar bordes blancos para ver patrón global
@@ -227,9 +223,10 @@ data_stgo_mzn |>
     option = "D",
     limits = c(0, 20),                          # acotar escala para evitar que extremos apaguen el contraste
     oob = scales::squish,                       # comprimir valores > 20% al color máximo
+    na.value = "#cbd5e1",                       # mantener visibles en gris las manzanas sin habitantes/PEA
     name = "% Desempleo"
   ) +
-  labs(title = "Porcentaje de desempleo por manzana en Santiago (manzanas habitadas)") +
+  labs(title = "Porcentaje de desempleo por manzana en Santiago (Censo 2024)") +
   theme_minimal()                               # tema limpio
 ```
 
@@ -258,23 +255,24 @@ data_stgo_mzn |>
   )
 ```
 
----
+------------------------------------------------------------------------
 
 # 5. Visualización a nivel macro (Los 27 Barrios de Santiago)
 
-Para obtener una mirada barrial sin distorsiones, agregamos los datos desde las manzanas habitadas (`sum(n_desocupado) / sum(n_pea)`) y unimos esa tabla resumen a los polígonos de los **27 barrios**.
+Para obtener una mirada barrial sin distorsiones, agregamos los datos omitiendo los ceros/NA en los cálculos (`na.rm = TRUE`, `sum(n_desocupado) / sum(n_pea)`) y unimos esa tabla resumen a los polígonos de los **27 barrios**.
 
 ```{r data-wrangle-barrios}
-# Calcular indicadores agregados a nivel de barrio sobre manzanas habitadas
+# Calcular indicadores agregados a nivel de barrio omitiendo ceros y NA en los cálculos
 resumen_barrios <- data_stgo_mzn |>
   st_drop_geometry() |> # quitar geometría antes de agrupar para acelerar el cálculo
   group_by(barrio) |>   # agrupar filas por nombre de barrio
   summarise(
-    n_manzanas_hab = n(),                                       # total manzanas habitadas
+    n_manzanas     = n(),                                       # total de manzanas del barrio
+    n_manzanas_hab = sum(n_per > 0, na.rm = TRUE),              # manzanas con residentes > 0
     pob_total      = sum(n_per, na.rm = TRUE),                  # población total del barrio
-    pct_desemp_bar = sum(n_desocupado, na.rm = TRUE) /          # tasa barrial ponderada
-                     sum(n_pea, na.rm = TRUE) * 100,
-    seguridad_bar  = mean(dim_seg, na.rm = TRUE),               # promedio de seguridad
+    pct_desemp_bar = sum(n_desocupado[n_per > 0 & n_pea > 0], na.rm = TRUE) / # omitir ceros
+                     sum(n_pea[n_per > 0 & n_pea > 0], na.rm = TRUE) * 100,
+    seguridad_bar  = mean(dim_seg, na.rm = TRUE),               # promedio de seguridad omitiendo NA
     .groups = "drop"                                            # desagrupar tabla resultante
   )
 
@@ -283,44 +281,18 @@ data_stgo_barrios <- barrios_utm |>
   left_join(resumen_barrios, by = c("BARRIO" = "barrio")) # emparejar BARRIO con barrio
 ```
 
-## 5.1. Mapas interactivos y mapa estático final con etiquetas
+## 5.1. Mapa interactivo (`maplibre_view`) y mapa estático final con etiquetas
 
 ```{r map-visual-barrios}
-# 1. Visor rápido con maplibre_view() a nivel de barrio
+# Visor interactivo rápido con maplibre_view() a nivel de barrio
 data_stgo_barrios |>
   mutate(pct_desemp_bar = round(pct_desemp_bar, 1)) |> # redondear tasa barrial
-  select(BARRIO, n_manzanas_hab, pob_total, pct_desemp_bar) |> # columnas popup
+  select(BARRIO, n_manzanas, n_manzanas_hab, pob_total, pct_desemp_bar) |> # columnas popup
   st_transform(4326) |>                                # reproyectar a EPSG:4326
   maplibre_view(
     column = "pct_desemp_bar",                         # colorear barrios por desempleo
     legend_position = "bottom-right",                  # posición de la leyenda
-    height = "440px"
-  )
-
-# 2. Alternativa clásica con leaflet (requiere definir paleta con colorNumeric)
-barrios_web <- data_stgo_barrios |> st_transform(4326) # pasar a grados WGS84
-
-pal <- colorNumeric(
-  palette = "viridis",                                 # paleta viridis
-  domain  = barrios_web$pct_desemp_bar,                # rango numérico de la variable
-  reverse = TRUE                                       # invertir colores (oscuro = mayor tasa)
-)
-
-leaflet(data = barrios_web) |>                         # iniciar mapa leaflet
-  addProviderTiles("CartoDB.Positron") |>              # mapa base claro
-  addPolygons(
-    fillColor   = ~pal(pct_desemp_bar),                # color según paleta definida
-    fillOpacity = 0.75,                                # transparencia del relleno
-    color       = "white",                             # color del borde barrial
-    weight      = 1,                                   # grosor del borde
-    popup       = ~paste0("<strong>", BARRIO, "</strong><br>Desempleo: ",
-                          round(pct_desemp_bar, 1), "%") # texto al hacer clic
-  ) |>
-  addLegend(
-    pal      = pal,                                    # misma paleta del polígono
-    values   = ~pct_desemp_bar,                        # valores de referencia
-    title    = "% Desempleo",                          # título de leyenda
-    position = "bottomright"                           # esquina inferior derecha
+    height = "460px"                                   # altura del mapa interactivo
   )
 ```
 
@@ -348,7 +320,7 @@ desempleo_santiago_barrios <- data_stgo_barrios |>
   ) +
   labs(
     title    = "Tasa de desocupación por barrio en la comuna de Santiago (Censo 2024)",
-    subtitle = "Calculado exclusivamente sobre manzanas habitadas (n_per > 0 y PEA > 0)",
+    subtitle = "Omitiendo manzanas sin residentes o sin PEA en el cálculo barrial",
     x        = NULL,                           # ocultar etiqueta del eje X
     y        = NULL                            # ocultar etiqueta del eje Y
   ) +

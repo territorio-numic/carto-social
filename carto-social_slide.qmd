@@ -17,140 +17,139 @@ format:
     center: false
     width: 1280
     height: 720
-    margin: 0.04
+    margin: 0.02
     min-scale: 0.2
     max-scale: 2.0
     footer: "Curso NUMIC: Cartografías de lo Social en R | <a href='carto-social_practico.html' style='color:#f77f00;font-weight:bold;'>💻 Abrir Sesión Práctica</a> · <a href='index.html' style='color:#93c5fd;'>Inicio</a>"
+    include-in-header:
+      text: |
+        <style>
+        .reveal {
+          font-size: 27px !important;
+        }
+        .reveal .slides section {
+          padding-top: 0.1rem !important;
+        }
+        .reveal h1 {
+          font-size: 1.9em !important;
+          line-height: 1.15 !important;
+          margin-bottom: 0.35em !important;
+        }
+        .reveal h2 {
+          font-size: 1.24em !important;
+          line-height: 1.16 !important;
+          margin-bottom: 0.28em !important;
+          border-bottom: 2px solid rgba(247, 127, 0, 0.65);
+          padding-bottom: 0.12em;
+        }
+        .reveal h3 {
+          font-size: 1.0em !important;
+          margin-bottom: 0.20em !important;
+          color: #93c5fd !important;
+        }
+        .reveal p, .reveal li {
+          font-size: 0.82em !important;
+          line-height: 1.30 !important;
+          margin-bottom: 0.20em !important;
+        }
+        .reveal ul, .reveal ol {
+          margin-bottom: 0.26em !important;
+        }
+        .reveal table {
+          font-size: 0.74em !important;
+          margin: 0.28em auto !important;
+          width: 100% !important;
+        }
+        .reveal table th, .reveal table td {
+          padding: 0.28em 0.45em !important;
+          line-height: 1.22 !important;
+          vertical-align: middle !important;
+        }
+        .reveal div.sourceCode {
+          margin: 0.26em 0 !important;
+          border: 1px solid rgba(148, 163, 184, 0.35) !important;
+          border-radius: 8px !important;
+          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+        }
+        .reveal pre,
+        .reveal pre.sourceCode {
+          width: 100% !important;
+          margin: 0 !important;
+          font-size: 0.72em !important;
+          line-height: 1.32 !important;
+        }
+        .reveal .columns pre,
+        .reveal .columns pre.sourceCode {
+          font-size: 0.62em !important;
+        }
+        .reveal pre code,
+        .reveal pre.sourceCode code {
+          font-size: 1em !important;
+          line-height: 1.32 !important;
+          max-height: 520px !important;
+          padding: 0.62em 0.85em !important;
+        }
+        .reveal .callout {
+          font-size: 0.80em !important;
+          margin-top: 0.28em !important;
+          margin-bottom: 0.28em !important;
+        }
+        .reveal .callout .callout-body {
+          padding: 0.35em 0.70em !important;
+        }
+        .takeaway-pill {
+          background: rgba(247, 127, 0, 0.14);
+          border-left: 4px solid #f77f00;
+          padding: 0.40em 0.80em;
+          border-radius: 0 6px 6px 0;
+          font-size: 0.78em;
+          line-height: 1.30;
+          margin-top: 0.32em;
+        }
+        .reveal aside,
+        .reveal aside.footnotes,
+        .reveal .aside {
+          color: #cbd5e1 !important;
+        }
+        .reveal ol.aside-footnotes {
+          font-size: 0.56em !important;
+          line-height: 1.20 !important;
+          color: #cbd5e1 !important;
+          border-top: 1px solid rgba(148, 163, 184, 0.3);
+          padding-top: 0.24em;
+          margin-top: 0.28em !important;
+        }
+        .reveal ol.aside-footnotes li,
+        .reveal ol.aside-footnotes p {
+          font-size: 1em !important;
+          line-height: 1.20 !important;
+          margin-bottom: 0.10em !important;
+          color: #cbd5e1 !important;
+        }
+        .reveal .cell-output-display img {
+          border-radius: 8px;
+          box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+          max-height: 520px;
+          width: auto;
+        }
+        </style>
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          if (window.Reveal) {
+            Reveal.on("slidechanged", function () {
+              setTimeout(function () {
+                window.dispatchEvent(new Event("resize"));
+              }, 80);
+            });
+          }
+        });
+        </script>
 execute:
   echo: true
   eval: true
   warning: false
   message: false
 ---
-
-```{=html}
-<style>
-.reveal {
-  font-size: 25px !important;
-}
-.reveal .slides section {
-  padding-top: 0.15rem !important;
-}
-.reveal h1 {
-  font-size: 1.9em !important;
-  line-height: 1.15 !important;
-  margin-bottom: 0.35em !important;
-}
-.reveal h2 {
-  font-size: 1.28em !important;
-  line-height: 1.18 !important;
-  margin-bottom: 0.35em !important;
-  border-bottom: 2px solid rgba(247, 127, 0, 0.65);
-  padding-bottom: 0.15em;
-}
-.reveal h3 {
-  font-size: 1.02em !important;
-  margin-bottom: 0.24em !important;
-  color: #93c5fd !important;
-}
-.reveal p, .reveal li {
-  font-size: 0.84em !important;
-  line-height: 1.34 !important;
-  margin-bottom: 0.24em !important;
-}
-.reveal ul, .reveal ol {
-  margin-bottom: 0.32em !important;
-}
-.reveal table {
-  font-size: 0.74em !important;
-  margin: 0.35em auto !important;
-  width: 100% !important;
-}
-.reveal table th, .reveal table td {
-  padding: 0.30em 0.48em !important;
-  line-height: 1.24 !important;
-  vertical-align: middle !important;
-}
-.reveal div.sourceCode {
-  margin: 0.32em 0 !important;
-  border: 1px solid rgba(148, 163, 184, 0.35) !important;
-  border-radius: 8px !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
-}
-.reveal pre,
-.reveal pre.sourceCode {
-  width: 100% !important;
-  margin: 0 !important;
-  font-size: 0.75em !important;
-  line-height: 1.35 !important;
-}
-.reveal .columns pre,
-.reveal .columns pre.sourceCode {
-  font-size: 0.63em !important;
-}
-.reveal pre code,
-.reveal pre.sourceCode code {
-  font-size: 1em !important;
-  line-height: 1.35 !important;
-  max-height: 490px !important;
-  padding: 0.70em 0.90em !important;
-}
-.reveal .callout {
-  font-size: 0.82em !important;
-  margin-top: 0.34em !important;
-  margin-bottom: 0.34em !important;
-}
-.reveal .callout .callout-body {
-  padding: 0.38em 0.72em !important;
-}
-.takeaway-pill {
-  background: rgba(247, 127, 0, 0.14);
-  border-left: 4px solid #f77f00;
-  padding: 0.44em 0.85em;
-  border-radius: 0 6px 6px 0;
-  font-size: 0.80em;
-  line-height: 1.34;
-  margin-top: 0.40em;
-}
-.reveal aside,
-.reveal aside.footnotes,
-.reveal .aside {
-  color: #cbd5e1 !important;
-}
-.reveal ol.aside-footnotes {
-  font-size: 0.58em !important;
-  line-height: 1.22 !important;
-  color: #cbd5e1 !important;
-  border-top: 1px solid rgba(148, 163, 184, 0.3);
-  padding-top: 0.28em;
-  margin-top: 0.35em !important;
-}
-.reveal ol.aside-footnotes li,
-.reveal ol.aside-footnotes p {
-  font-size: 1em !important;
-  line-height: 1.22 !important;
-  margin-bottom: 0.12em !important;
-  color: #cbd5e1 !important;
-}
-.reveal .cell-output-display img {
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-  max-height: 470px;
-  width: auto;
-}
-</style>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  if (window.Reveal) {
-    Reveal.on("slidechanged", function () {
-      setTimeout(function () {
-        window.dispatchEvent(new Event("resize"));
-      }, 80);
-    });
-  }
-});
-</script>
-```
 
 ```{r setup-datos-reales}
 #| include: false
@@ -308,9 +307,9 @@ mzn_stgo_sf <- mzn_stgo_sf |>
 
 - Este taller busca desarrollar el **pensamiento y análisis espacial** utilizando **R y RStudio**.
 - Aprovechamos la **georreferenciación de bases de datos tradicionales** (ej. Censo 2024) para comprender las geografías de:
-  1. **La desigualdad socioeconómica**
-  2. **La inseguridad en el espacio público**
-  3. **La cohesión social y el entorno urbano**
+  1.  **La desigualdad socioeconómica**
+  2.  **La inseguridad en el espacio público**
+  3.  **La cohesión social y el entorno urbano**
 - **Primera parte teórica (\~70%):** abordaremos qué es pensar espacialmente y cómo se operativiza un problema de este tipo.
 - **Segunda parte práctica (\~30%):** construiremos un flujo reproducible que va desde el **EDA espacial** hasta **cartografías estáticas (`ggplot2`) e interactivas (`mapgl`)**.
 :::
@@ -329,83 +328,93 @@ La georreferenciación *ubica* los datos, la cartografía los *representa* y las
 ::::
 ::::::
 
----
+------------------------------------------------------------------------
 
 ## ¿Qué es el análisis espacial y qué significa pensar espacialmente?
 
 ::::: columns
 ::: {.column width="58%"}
-- Según Pumain y Saint-Julien (2010), el análisis espacial es el estudio formalizado de la configuración y las propiedades del espacio geográfico producido y vivido por las sociedades; su foco es evaluar en qué medida la *localización* y la *interacción* espacial explican la variabilidad de un fenómeno.^[Pumain, D., & Saint-Julien, T. (2010). *Analyse spatiale: les localisations*. Armand Colin.]
+- Según Pumain y Saint-Julien (2010), el análisis espacial es el estudio formalizado de la configuración y las propiedades del espacio geográfico producido y vivido por las sociedades; su foco es evaluar en qué medida la *localización* y la *interacción* espacial explican la variabilidad de un fenómeno.[^1]
 
 - Pensar un fenómeno espacialmente significa reconocer que:
+
   - El espacio geográfico tiene una forma que, aunque socialmente producida, es duradera.
-  - Esta forma tiene efectos sobre la vida de las personas (*neighborhood effects*; véase, por ejemplo, Sampson, 2013).^[Sampson, R. J. (2013). *Great American city: Chicago and the enduring neighborhood effect*. The University of Chicago Press.]
+  - Esta forma tiene efectos sobre la vida de las personas (*neighborhood effects*; véase, por ejemplo, Sampson, 2013).[^2]
 :::
 
 ::: {.column width="42%"}
-![](images/paste-12.png){fig-align="center" style="max-height: 430px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
+![](images/paste-12.png){fig-align="center" style="max-height: 470px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
 :::
 :::::
 
----
+[^1]: Pumain, D., & Saint-Julien, T. (2010). *Analyse spatiale: les localisations*. Armand Colin.
+
+[^2]: Sampson, R. J. (2013). *Great American city: Chicago and the enduring neighborhood effect*. The University of Chicago Press.
+
+------------------------------------------------------------------------
 
 ## ¿Por qué usar datos espaciales en la investigación social? (I)
 
-::::: columns
+::::::: columns
 ::: {.column width="66%"}
-![](images/stgo-comparacion.png){fig-align="center" style="max-height: 470px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
+![](images/stgo-comparacion.png){fig-align="center" style="max-height: 520px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
 :::
 
-::: {.column width="34%"}
-::: {.fragment}
+::::: {.column width="34%"}
+:::: fragment
 ::: takeaway-pill
 Si el encuentro cotidiano depende de los atributos del espacio, una ciudad altamente segregada y desigual restringe estructuralmente **quién se encuentra con quién** (y el carácter de dicho encuentro).
 
 Por esta razón la sociología se interesa en la **segregación residencial** y la **exclusión urbana**.
 :::
-:::
-:::
+::::
 :::::
+:::::::
 
----
+------------------------------------------------------------------------
 
 ## ¿Por qué usar datos espaciales? Perspectiva estadística
 
 La georreferenciación es clave porque permite evaluar cómo influyen la ubicación geográfica y los atributos del entorno en los fenómenos sociales, en lugar de tratar cada observación como aislada:
 
-- **Reflejan una realidad más fiel:** según la Primera Ley de la Geografía de Tobler (1970), *"todas las cosas están relacionadas entre sí, pero las cosas más próximas en el espacio tienen una relación mayor que las distantes"*.^[Tobler, W. R. (1970). A computer movie simulating urban growth in the Detroit region. *Economic Geography*, *46*(sup1), 234–240. <https://doi.org/10.2307/143141>] Es decir, el entorno influye en las condiciones y los comportamientos de las personas.
+- **Reflejan una realidad más fiel:** según la Primera Ley de la Geografía de Tobler (1970), *"todas las cosas están relacionadas entre sí, pero las cosas más próximas en el espacio tienen una relación mayor que las distantes"*.[^3] Es decir, el entorno influye en las condiciones y los comportamientos de las personas.
 
-- **Evitan supuestos estadísticos poco realistas:** muchos métodos tradicionales asumen que las observaciones (y sus errores) son independientes entre sí. Si los datos cercanos están correlacionados y esa relación se debilita con la distancia, parte de la variación del fenómeno se debe a la localización (**dependencia espacial**; Aguinis et al., 2013).^[Aguinis, H., Gottfredson, R. K., & Culpepper, S. A. (2013). Best-practice recommendations for estimating cross-level interaction effects using multilevel modeling. *Journal of Management*, *39*(6), 1490–1528. <https://doi.org/10.1177/0149206313478188>]
+- **Evitan supuestos estadísticos poco realistas:** muchos métodos tradicionales asumen que las observaciones (y sus errores) son independientes entre sí. Si los datos cercanos están correlacionados y esa relación se debilita con la distancia, parte de la variación del fenómeno se debe a la localización (**dependencia espacial**; Aguinis et al., 2013).[^4]
 
----
+[^3]: Tobler, W. R. (1970). A computer movie simulating urban growth in the Detroit region. *Economic Geography*, *46*(sup1), 234–240. <https://doi.org/10.2307/143141>
+
+[^4]: Aguinis, H., Gottfredson, R. K., & Culpepper, S. A. (2013). Best-practice recommendations for estimating cross-level interaction effects using multilevel modeling. *Journal of Management*, *39*(6), 1490–1528. <https://doi.org/10.1177/0149206313478188>
+
+------------------------------------------------------------------------
 
 ## ¿Por qué usar datos espaciales? Perspectiva sociológica
 
 ::: callout-tip
 ### Espacio y formación de vínculos sociales (Small & Adler, 2019)
 
-- **Las características del espacio generan oportunidades para los encuentros cotidianos (*meeting*), lo que aumenta la probabilidad de formar un vínculo (*mating*).**^[Small, M. L., & Adler, L. (2019). The role of space in the formation of social ties. *Annual Review of Sociology*, *45*(1), 111–132. <https://doi.org/10.1146/annurev-soc-073018-022707>]
+- **Las características del espacio generan oportunidades para los encuentros cotidianos (*meeting*), lo que aumenta la probabilidad de formar un vínculo (*mating*).**[^5]
 
 - ¿Qué atributos espaciales favorecen (o restringen) estas oportunidades?
+
   - **Proximidad** (*propincuidad*) física entre actores (ej. vivir en el mismo barrio o edificio).
   - **Composición** (*cualidades*) del entorno (ej. parques, cafés, plazas, comercios o equipamiento).
   - **Configuración** (*segmentación*) a partir de límites y caminos (*pathways*) físicos (ej. rejas, autopistas, puentes o grandes avenidas).
 
-> *"No mating without meeting"* (Völker et al., 2007, p. 101), *and no meeting without **setting**.*^[Völker, B., Flap, H., & Lindenberg, S. (2007). When are neighbourhoods communities? Community in Dutch neighbourhoods. *European Sociological Review*, *23*(1), 99–114. <https://doi.org/10.1093/esr/jcl022>]
+> *"No mating without meeting"* (Völker et al., 2007, p. 101), *and no meeting without **setting**.*[^6]
 :::
 
-------------------------------------------------------------------------
+[^5]: Small, M. L., & Adler, L. (2019). The role of space in the formation of social ties. *Annual Review of Sociology*, *45*(1), 111–132. <https://doi.org/10.1146/annurev-soc-073018-022707>
+
+[^6]: Völker, B., Flap, H., & Lindenberg, S. (2007). When are neighbourhoods communities? Community in Dutch neighbourhoods. *European Sociological Review*, *23*(1), 99–114. <https://doi.org/10.1093/esr/jcl022>
 
 # Parte 1. Tipos de Datos y Procesos Espaciales {background-color="#0f172a"}
-
-------------------------------------------------------------------------
 
 ## 1.1. Datos Vectoriales vs. Datos Ráster
 
 El universo de datos geográficos se divide en dos grandes modelos de representación:
 
 | Modelo | Definición Geométrica | Representación | Ejemplo en Investigación Social Urbana (Comuna de Santiago) | Paquete R |
-|:--------------|:--------------|:--------------:|:--------------|:--------------|
+|:--------------|:--------------|:-------------:|:--------------|:--------------|
 | **Datos Vectoriales** | Emplean coordenadas exactas $(x, y)$ para definir vértices de **puntos, líneas y polígonos**. | ![](images/vectorial.jpeg){width="95px"} | **Las `1.711` manzanas censales**, los **`27` barrios de Santiago**, la red vial o la ubicación puntual de denuncias. | **`sf`** (*Simple Features*) |
 | **Datos Ráster** | Rejilla regular de celdas o píxeles (*data cubes*) que representa una **superficie continua** en el espacio. | ![](images/raster.jpeg){width="95px"} | Imágenes satelitales de **temperatura superficial (islas de calor)** o índice de vegetación (`NDVI`) resumido luego por manzana. | **`terra` / `stars` / `raster`** |
 
@@ -429,23 +438,19 @@ Según las suposiciones sobre el **soporte**, distinguimos tres tipos de proceso
 <strong>En el data wrangling espacial:</strong> gran parte del trabajo consiste en <strong>armonizar soportes distintos</strong> (llevar puntos, grillas o catastros de veredas hacia los polígonos de manzana y barrio).
 :::
 
----
+------------------------------------------------------------------------
 
 ## Ejemplo: Sector Lo Cañas (Armonización de Soportes)
 
-![](images/locanas-compo.png){fig-align="center" style="max-height: 490px; width: auto; border-radius: 8px;"}
+![](images/locanas-compo.png){fig-align="center" style="max-height: 530px; width: auto; border-radius: 8px;"}
 
 ::: takeaway-pill
 Un mismo territorio combina **ejes viales** (líneas), **manzanas y predios** (polígonos), **paradas o eventos** (puntos) y **superficies continuas** (vegetación/temperatura ráster).
 :::
 
-------------------------------------------------------------------------
-
 # Parte 2. El Paquete `sf` y los Sistemas de Coordenadas (`CRS`) {background-color="#0f172a"}
 
-Cómo R almacena geometrías (`sfg` → `sfc` → `sf`) y por qué nunca debes confundir grados con metros
-
-------------------------------------------------------------------------
+Cómo R almacena geometrías (`sfc` → `sf`) y por qué nunca debes confundir grados con metros
 
 ## 2.1. Anatomía de un objeto `sf` (*Simple Features*, ISO 19125)
 
@@ -453,23 +458,28 @@ Cómo R almacena geometrías (`sfg` → `sfc` → `sf`) y por qué nunca debes c
 ::: {.column width="48%"}
 En GISc existen diferentes modelos y estándares para almacenar y acceder a datos espaciales. Uno de los más utilizados es *Simple Feature Access*, ya que permite trabajar con geometrías bidimensionales en un marco común definido por el *Open Geospatial Consortium (OGC)*.
 
-En R, el paquete **`sf`** (Pebesma, 2018)^[Pebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data. *The R Journal*, *10*(1), 439–446. <https://doi.org/10.32614/RJ-2018-009>] extiende el `data.frame` o `tibble` añadiendo una columna especial de tipo lista (`sfc`) que guarda la geometría de cada fila. Se integra con **`tidyverse`** y sus funciones inician con **`st_`** (*spatial type*).
+En R, el paquete **`sf`** (Pebesma, 2018)[^7] extiende el `data.frame` o `tibble` añadiendo una columna especial de tipo lista (`sfc`) que guarda la geometría de cada fila. Se integra con **`tidyverse`** y sus funciones inician con **`st_`** (*spatial type*).
 
-![](images/paste-1.png){fig-align="center" style="max-height: 205px; width: auto; background: white; padding: 4px; border-radius: 6px;"}
+![](images/paste-1.png){fig-align="center" style="max-height: 225px; width: auto; background: white; padding: 4px; border-radius: 6px;"}
 :::
 
 ::: {.column width="52%"}
 | Nivel en `sf` | ¿Qué representa? | Función clave en R |
 |:------------------|:---------------------------------|:------------------|
-| **1. `sfg`** (*Geometry*) | Geometría de **una sola fila** en *Well-Known Text* (`WKT`): `POINT`, `LINESTRING`, `POLYGON`, `MULTIPOLYGON`. | `st_point()`, `st_polygon()` |
-| **2. `sfc`** (*List-Column*) | **Columna completa de geometrías**, más el `CRS` y la caja delimitadora (`bbox`). | `st_geometry(x)`, `st_sfc()` |
-| **3. `sf`** (*Object*) | **Tabla completa**: atributos estadísticos (`cod_mzn`, `n_per`) unidos a `sfc`. | `st_read()`, `st_as_sf()`, `st_drop_geometry()` |
+| **1. `sfc`** (*List-Column*) | **Columna de geometrías** que reúne cada figura en formato *Well-Known Text* (`WKT`: `POINT`, `LINESTRING`, `POLYGON`, `MULTIPOLYGON`), junto con el `CRS` y la caja delimitadora (`bbox`). | `st_geometry(x)`, `st_sfc()`, `st_point()`, `st_polygon()` |
+| **2. `sf`** (*Object*) | **Tabla completa**: atributos estadísticos (`cod_mzn`, `n_per`) unidos a la columna geométrica `sfc`. | `st_read()`, `st_as_sf()`, `st_drop_geometry()` |
 
-![](images/paste-5.png){fig-align="center" style="max-height: 170px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 8px;"}
+![](images/paste-5.png){fig-align="center" style="max-height: 185px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 8px;"}
 
-<p style="text-align:center; font-size:0.72em; color:#cbd5e1;">En WKT, cada par <code>(lon lat)</code> se separa por espacio y no por comas.</p>
+<p style="text-align:center; font-size:0.72em; color:#cbd5e1;">
+
+En WKT, cada par <code>(lon lat)</code> se separa por espacio y no por comas.
+
+</p>
 :::
 :::::
+
+[^7]: Pebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data. *The R Journal*, *10*(1), 439–446. <https://doi.org/10.32614/RJ-2018-009>
 
 ------------------------------------------------------------------------
 
@@ -479,16 +489,16 @@ En R, el paquete **`sf`** (Pebesma, 2018)^[Pebesma, E. (2018). Simple Features f
 ::: {.column width="56%"}
 Es un sistema de referencia que permite ubicar cualquier punto sobre la superficie terrestre utilizando líneas imaginarias llamadas **paralelos** y **meridianos**:
 
-1. **Paralelo:** líneas horizontales que rodean la Tierra de este a oeste y la separan de norte a sur.
-   - **Latitud:** distancia angular en grados desde cualquier punto hasta el paralelo 0° (Ecuador).
-   - Va desde **0°** en el Ecuador hasta **90°** en los polos, indicando **norte (N)** o **sur (S)**.
-2. **Meridano:** líneas verticales que van de polo a polo (norte a sur) y dividen el mundo en hemisferio occidental y oriental.
-   - **Longitud:** distancia angular en grados desde cualquier punto hasta el meridiano 0° (Greenwich).
-   - Va desde **0°** hasta **180°**, indicando **este (E)** o **oeste (O / W)**.
+1.  **Paralelo:** líneas horizontales que rodean la Tierra de este a oeste y la separan de norte a sur.
+    - **Latitud:** distancia angular en grados desde cualquier punto hasta el paralelo 0° (Ecuador).
+    - Va desde **0°** en el Ecuador hasta **90°** en los polos, indicando **norte (N)** o **sur (S)**.
+2.  **Meridano:** líneas verticales que van de polo a polo (norte a sur) y dividen el mundo en hemisferio occidental y oriental.
+    - **Longitud:** distancia angular en grados desde cualquier punto hasta el meridiano 0° (Greenwich).
+    - Va desde **0°** hasta **180°**, indicando **este (E)** o **oeste (O / W)**.
 :::
 
 ::: {.column width="44%"}
-![](images/paste-7.png){fig-align="center" style="max-height: 410px; width: auto; background: white; padding: 8px; border-radius: 8px;"}
+![](images/paste-7.png){fig-align="center" style="max-height: 450px; width: auto; background: white; padding: 8px; border-radius: 8px;"}
 :::
 :::::
 
@@ -505,11 +515,15 @@ El `CRS` especifica la correspondencia entre valores numéricos y ubicaciones co
 - **CRS proyectado:** proyecta el elipsoide sobre un plano cartesiano (2D) en **metros** para calcular distancias, áreas o buffers euclidianos. En Chile se usa **UTM Huso 19 Sur** (Norte y Centro) y **18 Sur** (zona Sur).
   - Código en R: **`EPSG:32719`** y **`EPSG:32718`**.
 
-<p style="font-size:0.74em; color:#cbd5e1;">(*) EPSG: sigla de <em>European Petroleum Survey Group</em>.</p>
+<p style="font-size:0.74em; color:#cbd5e1;">
+
+(\*) EPSG: sigla de <em>European Petroleum Survey Group</em>.
+
+</p>
 :::
 
 ::: {.column width="44%"}
-![](images/19sur.png){fig-align="center" style="max-height: 350px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
+![](images/19sur.png){fig-align="center" style="max-height: 410px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
 :::
 :::::
 
@@ -517,19 +531,15 @@ El `CRS` especifica la correspondencia entre valores numéricos y ubicaciones co
 <strong>Regla de oro:</strong> usa <strong><code>EPSG:32719</code> (metros)</strong> para toda operación geométrica (áreas, distancias, buffers e intersecciones) y transforma con <code>st_transform(4326)</code> justo antes de renderizar un mapa web interactivo.
 :::
 
-------------------------------------------------------------------------
-
 # Parte 3. Data Wrangling Espacial: Selección y Filtrado de Polígonos {background-color="#0f172a"}
 
 Cómo seleccionar manzanas y barrios mediante atributos (`dplyr`) y predicados espaciales (`sf`)
-
-------------------------------------------------------------------------
 
 ## 3.0. Bases de datos de trabajo (Comuna de Santiago, `CUT 13101`)
 
 ::::: columns
 ::: {.column width="60%"}
-![](images/paste-14.png){fig-align="center" style="max-height: 430px; width: auto; border-radius: 8px;"}
+![](images/paste-14.png){fig-align="center" style="max-height: 470px; width: auto; border-radius: 8px;"}
 :::
 
 ::: {.column width="40%"}
@@ -545,38 +555,15 @@ Cómo seleccionar manzanas y barrios mediante atributos (`dplyr`) y predicados e
 
 ## 3.1. Selección y Filtrado por Atributos (`dplyr` sobre objetos `sf`)
 
-Como un objeto `sf` es también un `data.frame`, acepta directamente los verbos de `dplyr` (`filter`, `select`, `mutate`, `group_by`, `summarise`), **conservando automáticamente la geometría de cada polígono**:
-
-```{r slide-31-codigo-demo}
-#| eval: false
-# Ejemplo 1: Seleccionar únicamente las manzanas de cuatro barrios específicos de Santiago
-mzn_cuatro_barrios <- mzn_stgo_utm |>
-  filter(barrio %in% c("YUNGAY", "SAN BORJA", "PARQUE ALMAGRO", "MATTA SUR"))
-
-# Ejemplo 2: Filtrar manzanas residenciales densas con alto déficit habitacional
-mzn_criticas_viv <- mzn_stgo_utm |>
-  filter(n_per >= 30, densidad_mzn > 250, pct_deficit_cuant_obs >= 20) |>
-  select(cod_mzn, barrio, n_per, n_vp, densidad_mzn, pct_deficit_cuant_obs)
-```
-
-::: takeaway-pill
-<strong>Detalle clave al hacer <code>left_join()</code>:</strong> el <strong>primer argumento</strong> del join debe ser siempre el objeto <code>sf</code> (<code>sf_obj |> left_join(tabla_df, by = "cod_mzn")</code>) para que el resultado conserve la clase espacial.
-:::
-
-------------------------------------------------------------------------
-
-## 3.1. Ejemplo Gráfico: Filtrado por Atributos (`dplyr::filter`)
-
 ::::: columns
 ::: {.column width="43%"}
-Filtramos con `dplyr::filter()` cuatro barrios emblemáticos de Santiago (**Yungay**, **San Borja**, **Parque Almagro** y **Matta Sur**) conservando sus geometrías intactas:
+Como un objeto `sf` es también un `data.frame`, acepta directamente los verbos de `dplyr` (`filter`, `select`, `mutate`, `group_by`, `summarise`), **conservando automáticamente la geometría de cada polígono**. 
 
 ```{r slide-31-plot-code}
 #| eval: false
-barrios_foco <- c(
-  "YUNGAY", "SAN BORJA",
-  "PARQUE ALMAGRO", "MATTA SUR"
-)
+
+# Filtramos cuatro barrios de Santiago conservando sus geometrías intactas:
+barrios_foco <- c("YUNGAY", "SAN BORJA", "PARQUE ALMAGRO", "MATTA SUR")
 
 mzn_foco <- mzn_stgo_utm |>
   filter(barrio %in% barrios_foco)
@@ -642,79 +629,49 @@ ggplot() +
 :::
 :::::
 
-------------------------------------------------------------------------
+::: takeaway-pill
+<strong>Detalle clave al hacer <code>left_join()</code>:</strong> el <strong>primer argumento</strong> del join debe ser siempre el objeto <code>sf</code> (<code>sf_obj |> left_join(tabla_df, by = "cod_mzn")</code>) para que el resultado conserve la clase espacial.
+:::
 
-## 3.2. Filtrado Espacial por Geometría (`st_filter`, `st_crop` y `st_buffer`)
-
-Cuando la base censal **no incluye** una columna con el nombre del barrio —algo habitual en capas oficiales del INE—, no podemos usar `dplyr::filter()`. En su lugar, filtramos por **relación espacial**: conservamos solo las manzanas cuya geometría coincide con un área de referencia (un polígono, un recorte `st_crop` o un radio en metros `st_buffer`, siempre en `EPSG:32719`):
-
-```{r slide-32-codigo-demo}
-#| eval: false
-# A. Filtrar manzanas que intersectan el polígono del Barrio San Borja (en EPSG:32719)
-poligono_sb <- barrios_stgo_utm |> filter(BARRIO == "SAN BORJA")
-mzn_en_sb   <- censo_stgo_utm |> st_filter(y = poligono_sb, .predicate = st_intersects)
-
-# B. Seleccionar manzanas en un radio (buffer) de 300 metros alrededor de San Borja
-buffer_sb_300m <- st_buffer(poligono_sb, dist = 300)
-mzn_entorno_sb <- censo_stgo_utm |> st_filter(y = buffer_sb_300m, .predicate = st_intersects)
-```
-
-| Predicado Geométrico Binario (`sf`) | Pregunta Espacial que Responde |
-|:----------------------|:------------------------------------------------|
-| **`st_intersects(x, y)`** | ¿Qué polígonos de `x` tocan o se solapan en cualquier punto con `y`? |
-| **`st_within(x, y)`** | ¿Qué geometrías de `x` están **100% contenidas** dentro de `y`? |
-| **`st_touches(x, y)`** | ¿Qué manzanas o barrios son **vecinos colindantes** (comparten borde sin solaparse)? |
-
-------------------------------------------------------------------------
-
-## 3.2. Ejemplo Gráfico: Buffer de 300 m y `st_filter()` en Barrio San Borja
+## 3.2. Filtrado Espacial por Geometría (`st_filter` y `st_intersects`)
 
 ::::: columns
-::: {.column width="44%"}
-Sin usar ninguna columna `barrio` de la base censal, seleccionamos las manzanas que intersectan un **anillo de 300 metros** en torno a **San Borja**:
+::: {.column width="43%"}
+Cuando la base censal **no incluye** la columna `barrio` —algo habitual en capas del INE—, filtramos por **relación espacial** (`st_intersects`, `st_within` o `st_touches` en `EPSG:32719`):
 
 ```{r slide-32-plot-code}
 #| eval: false
-poly_sb <- barrios_stgo_utm |>
+# 1. Polígono de referencia (Barrio San Borja)
+poligono_sb <- barrios_stgo_utm |>
   filter(BARRIO == "SAN BORJA")
 
-buf_300 <- st_buffer(poly_sb, dist = 300)
-caja    <- st_bbox(st_buffer(poly_sb, 460))
-
-mzn_entorno <- censo_stgo_utm |>
-  st_crop(caja) |>
-  mutate(
-    en_sb  = lengths(st_intersects(shape, poly_sb)) > 0,
-    en_buf = lengths(st_intersects(shape, buf_300)) > 0,
-    clase  = case_when(
-      en_sb  ~ "1. Dentro de San Borja",
-      en_buf ~ "2. Vecinas en buffer 300 m",
-      TRUE   ~ "3. Fuera del buffer"
-    )
+# 2. Seleccionar manzanas que intersectan San Borja
+mzn_en_sb <- censo_stgo_utm |>
+  st_filter(
+    y          = poligono_sb,
+    .predicate = st_intersects
   )
 ```
+
+::: takeaway-pill
+<strong>Predicados clave:</strong> <code>st_intersects()</code> captura todo polígono que toca o solapa a <code>y</code>; <code>st_within()</code> exige contención 100% interior; <code>st_touches()</code> selecciona vecinos colindantes.
+:::
 :::
 
-::: {.column width="56%"}
+::: {.column width="57%"}
 ```{r slide-32-plot-render}
 #| echo: false
-#| fig-width: 7.2
-#| fig-height: 5.0
+#| fig-width: 7.4
+#| fig-height: 5.2
 #| fig-dpi: 180
 poly_sb <- barrios_stgo_utm |> filter(BARRIO == "SAN BORJA")
-buf_300 <- st_buffer(poly_sb, dist = 300)
-caja_sb <- st_bbox(st_buffer(poly_sb, dist = 460))
+caja_sb <- st_bbox(st_buffer(poly_sb, dist = 320))
 
 mzn_entorno <- suppressWarnings(censo_stgo_utm |> st_crop(caja_sb))
 mzn_entorno <- mzn_entorno |>
   mutate(
-    en_sb  = lengths(st_intersects(mzn_entorno, poly_sb)) > 0,
-    en_buf = lengths(st_intersects(mzn_entorno, buf_300)) > 0,
-    clase  = case_when(
-      en_sb  ~ "1. San Borja",
-      en_buf ~ "2. Vecinas (buffer 300 m)",
-      TRUE   ~ "3. Fuera del buffer"
-    )
+    en_sb = lengths(st_intersects(mzn_entorno, poly_sb)) > 0,
+    clase = if_else(en_sb, "Seleccionadas con st_intersects (San Borja)", "Manzanas vecinas (fuera de selección)")
   )
 
 barrios_ctx <- suppressWarnings(barrios_stgo_utm |> st_crop(caja_sb))
@@ -722,24 +679,18 @@ barrios_ctx <- suppressWarnings(barrios_stgo_utm |> st_crop(caja_sb))
 ggplot() +
   geom_sf(data = mzn_entorno, aes(fill = clase), color = "white", linewidth = 0.25) +
   geom_sf(data = barrios_ctx, fill = NA, color = "#64748b", linewidth = 0.4, linetype = "dotted") +
-  geom_sf(data = buf_300, fill = NA, color = "#1d4ed8", linewidth = 1.0, linetype = "dashed") +
   geom_sf(data = poly_sb, fill = NA, color = "#0f172a", linewidth = 1.15) +
   scale_fill_manual(
     values = c(
-      "1. San Borja"              = "#16a34a",
-      "2. Vecinas (buffer 300 m)" = "#fb923c",
-      "3. Fuera del buffer"       = "#e2e8f0"
+      "Seleccionadas con st_intersects (San Borja)" = "#16a34a",
+      "Manzanas vecinas (fuera de selección)"       = "#e2e8f0"
     ),
     name = NULL
   ) +
   labs(
-    title = "Filtrado espacial con st_buffer(300 m) y st_crop() en San Borja",
-    subtitle = paste0(
-      sum(mzn_entorno$en_sb), " manzanas en San Borja + ",
-      sum(!mzn_entorno$en_sb & mzn_entorno$en_buf),
-      " manzanas vecinas dentro de 300 m (línea azul)"
-    ),
-    caption = "Borde negro: límite Barrio San Borja | Línea azul: buffer de 300 m en EPSG:32719."
+    title = "Filtrado espacial con st_filter(..., .predicate = st_intersects)",
+    subtitle = paste0(sum(mzn_entorno$en_sb), " manzanas seleccionadas en Barrio San Borja sin usar columna de barrio"),
+    caption = "Borde negro: polígono de referencia Barrio San Borja en EPSG:32719."
   ) +
   theme_void(base_size = 11) +
   theme(
@@ -756,64 +707,43 @@ ggplot() +
 :::
 :::::
 
-------------------------------------------------------------------------
-
 # Parte 4. Análisis Exploratorio Espacial (EDA) y Problemas Reales {background-color="#0f172a"}
 
 ¿Qué anomalías debemos buscar cuando recién abrimos y visualizamos una base de datos espacial?
 
-------------------------------------------------------------------------
-
-## 4.1. Problema 1: Manzanas sin Habitantes (`n_per == 0`, Ceros Estructurales)
-
-Al explorar las **`1.711` manzanas** del Censo 2024 en Santiago, descubrimos un hecho fundamental: **¡`419` manzanas (`24,5%`) tienen `0` habitantes residentes (`n_per == 0`)!**
-
-```{r slide-41-conteo}
-# Diagnóstico exploratorio del poblamiento de las 1.711 manzanas de Santiago
-censo_stgo_utm |>
-  st_drop_geometry() |>
-  count(manzana_habitada = n_per > 0, name = "n_manzanas") |>
-  mutate(porcentaje = round(n_manzanas / sum(n_manzanas) * 100, 1))
-```
-
-- **¿Por qué existen `419` manzanas con `n_per == 0`?** No son errores de medición: son **parques urbanos** (Parque O'Higgins, Quinta Normal, Cerro Santa Lucía, Parque Almagro), **manzanas institucionales** (La Moneda, ministerios, hospitales, campus universitarios) o **comercio/oficinas**.
-- **El peligro en el cálculo de tasas:** si calculas `n_desocupado / n_pea` sin filtrar `n_pea > 0`, produces `NaN` (`0/0`); y si promedias escolaridad (`prom_escolaridad18`) sin excluir `n_per == 0`, **hundes artificialmente el promedio del barrio**.
-
-------------------------------------------------------------------------
-
-## 4.1. Ejemplo Gráfico: Ceros Estructurales en Parque Almagro y San Borja
+## 4.1. Problema 1: Manzanas sin Habitantes (`n_per == 0`)
 
 ::::: columns
 ::: {.column width="43%"}
-En **Parque Almagro** y **San Borja**, **`47` de `138` manzanas (`34,1%`)** no tienen residentes (corredor verde del parque, hospitales y universidades):
+De las **`1.711` manzanas** del Censo 2024 en Santiago, **`419` (`24,5%`) tienen `0` residentes** (parques, hospitales, ministerios y oficinas).
 
 ```{r slide-41-plot-code}
 #| eval: false
-almagro_sb <- mzn_stgo_utm |>
-  filter(barrio %in% c("PARQUE ALMAGRO", "SAN BORJA")) |>
+# 1. Contar manzanas habitadas vs. ceros
+censo_stgo_utm |>
+  st_drop_geometry() |>
+  count(habitada = n_per > 0)
+
+# 2. Proteger tasas y promedios (evitar 0/0)
+mzn_stgo_utm |>
   mutate(
-    estado_pob = if_else(
-      n_per > 0,
-      "Habitada (n_per > 0)",
-      "Sin residentes (n_per == 0)"
+    esc_obs = if_else(
+      n_per > 0 & prom_escolaridad18 > 0,
+      prom_escolaridad18, NA_real_
     )
   )
-
-ggplot(almagro_sb) +
-  geom_sf(aes(fill = estado_pob),
-          color = "white", linewidth = 0.25) +
-  scale_fill_manual(values = c(
-    "Habitada (n_per > 0)"        = "#cbd5e1",
-    "Sin residentes (n_per == 0)" = "#e11d48"
-  ))
 ```
+
+::: takeaway-pill
+<strong>Cuidado al promediar:</strong> si incluyes manzanas con <code>n_per == 0</code>, divides <code>0/0</code> (<code>NaN</code>) o asignas <code>0</code> años de escolaridad a parques y oficinas, hundiendo el promedio del barrio.
+:::
 :::
 
 ::: {.column width="57%"}
 ```{r slide-41-plot-render}
 #| echo: false
-#| fig-width: 7.2
-#| fig-height: 5.0
+#| fig-width: 7.4
+#| fig-height: 5.2
 #| fig-dpi: 180
 almagro_sb <- mzn_stgo_utm |>
   filter(barrio %in% c("PARQUE ALMAGRO", "SAN BORJA")) |>
@@ -843,7 +773,7 @@ ggplot() +
       "Habitada (n_per > 0)"        = "#cbd5e1",
       "Sin residentes (n_per == 0)" = "#e11d48"
     ),
-    name = "Condición Censal (EDA)"
+    name = NULL
   ) +
   labs(
     title = "Manzanas sin habitantes (n_per == 0) en Parque Almagro y San Borja",
@@ -863,82 +793,40 @@ ggplot() +
     plot.title = element_text(face = "bold", size = 11.5, color = "#0f172a"),
     plot.subtitle = element_text(size = 9.5, color = "#be123c", face = "bold", margin = margin(b = 6)),
     plot.caption = element_text(size = 8, color = "#64748b"),
+    legend.text = element_text(size = 9),
     legend.position = "bottom"
   )
 ```
 :::
 :::::
 
-------------------------------------------------------------------------
-
 ## 4.2. Problema 2: Cruces Espaciales en Bordes (`st_point_on_surface`)
 
-Los límites de dos fuentes distintas (manzanas del INE y barrios municipales) casi nunca calzan al milímetro. Si usamos `st_join()` directamente entre polígonos, basta que una manzana toque el borde de dos barrios para que **se duplique en la tabla** (en Santiago pasa de `1.711` a `1.808` filas: `97` duplicados).
-
 ::::: columns
-::: {.column width="60%"}
-**Solución:** resumir cada manzana a un **único punto interior** (`st_point_on_surface()`) antes de cruzarla:
-
-```{r slide-42-codigo-demo}
-#| eval: false
-# 1. Reparar topologías inválidas antes del cruce
-barrios_stgo_utm <- barrios_stgo_utm |> st_make_valid()
-
-# 2. Un único punto interior por manzana (incluso en L o U)
-centroides_mzn <- st_point_on_surface(censo_stgo_utm |> select(cod_mzn))
-
-# 3. Cruce espacial 1-a-1 + rescate de bordes por vecino cercano
-join_barrios <- st_join(centroides_mzn, barrios_stgo_utm |> select(barrio = BARRIO),
-                        join = st_intersects)
-if (any(is.na(join_barrios$barrio))) {
-  idx_na <- which(is.na(join_barrios$barrio))
-  join_barrios$barrio[idx_na] <- barrios_stgo_utm$BARRIO[
-    st_nearest_feature(centroides_mzn[idx_na, ], barrios_stgo_utm)
-  ]
-}
-```
-:::
-
-::: {.column width="40%"}
-![](images/paste-16.png){fig-align="center" style="max-height: 300px; width: auto; background: white; padding: 8px; border-radius: 8px;"}
-
-<p style="font-size:0.74em; color:#cbd5e1; text-align:center;">En polígonos cóncavos (L o U), el centroide puede caer fuera, mientras <code>st_point_on_surface()</code> garantiza que el punto quede dentro.</p>
-:::
-:::::
-
-------------------------------------------------------------------------
-
-## 4.2. Ejemplo Gráfico: Bordes Duplicados vs. Punto Interior en Matta Sur
-
-::::: columns
-::: {.column width="43%"}
-En torno a **Matta Sur** (`69` manzanas propias), un cruce `st_join()` directo con `st_intersects` atrapa **`76` manzanas** e incluye **`11` manzanas de borde** que tocan >= 2 barrios; el punto interior (`st_point_on_surface()`) resuelve la asignación 1-a-1:
+::: {.column width="44%"}
+Si cruzamos polígonos con `st_join()` directo, las manzanas de borde se **duplican** (`1.711 → 1.808` filas). **Solución:** usar un **único punto interior** (`st_point_on_surface()`):
 
 ```{r slide-42-plot-code}
 #| eval: false
-ms_poly <- barrios_stgo_utm |>
-  filter(BARRIO == "MATTA SUR")
+# 1. Reparar topología y obtener punto interior
+barrios_stgo_utm <- barrios_stgo_utm |> st_make_valid()
+pts_mzn <- st_point_on_surface(censo_stgo_utm |> select(cod_mzn))
 
-mzn_ms_int <- mzn_stgo_utm |>
-  st_filter(ms_poly, .predicate = st_intersects) |>
-  mutate(
-    n_toca = lengths(st_intersects(shape, barrios_stgo_utm)),
-    tipo   = if_else(n_toca > 1,
-                     "Toca >= 2 barrios (duplicada)",
-                     "100% interior")
-  )
-
-pts_ms <- st_point_on_surface(
-  mzn_ms_int |> filter(barrio == "MATTA SUR")
+# 2. Cruce 1-a-1 (+ vecino cercano si cae en borde)
+join_barrios <- st_join(
+  pts_mzn, barrios_stgo_utm |> select(barrio = BARRIO),
+  join = st_nearest_feature
 )
 ```
+
+![](images/paste-16.png){fig-align="center" style="max-height: 155px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 4px;"}
 :::
 
-::: {.column width="57%"}
+::: {.column width="56%"}
 ```{r slide-42-plot-render}
 #| echo: false
-#| fig-width: 7.2
-#| fig-height: 5.0
+#| fig-width: 7.4
+#| fig-height: 5.2
 #| fig-dpi: 180
 ms_poly <- barrios_stgo_utm |> filter(BARRIO == "MATTA SUR")
 mzn_ms_int <- mzn_stgo_utm |> st_filter(ms_poly, .predicate = st_intersects)
@@ -989,76 +877,48 @@ ggplot() +
 :::
 :::::
 
-------------------------------------------------------------------------
+# Parte 5. Cartografías Estáticas e Interactivas {background-color="#0f172a"}
 
-# Parte 5. Cartografías Estáticas e Interactivas con Tooltip {background-color="#0f172a"}
-
-De la exploración rápida con `ggplot2::geom_sf()` a `maplibre_view()` y visores multicapa en `mapgl`
-
-------------------------------------------------------------------------
+De la exploración estática con `ggplot2::geom_sf()` a la visualización interactiva con `mapgl::maplibre_view()`
 
 ## 5.1. Cartografía Estática para Diagnóstico Rápido (`ggplot2::geom_sf`)
 
-Los mapas estáticos con `ggplot2::geom_sf()` son la primera herramienta del EDA para visualizar de un vistazo **dónde están las manzanas deshabitadas (`n_per == 0`)** o cómo se distribuye espacialmente un indicador dentro de un barrio o comuna:
-
-```{r slide-51-codigo-demo}
-#| eval: false
-# Mapa estático coroplético: Desocupación (%) en Barrio Yungay evitando dividir por 0
-yungay_sf <- mzn_stgo_utm |>
-  filter(barrio == "YUNGAY") |>
-  mutate(
-    n_pea         = n_ocupado + n_desocupado,
-    pct_desempleo = if_else(n_pea > 0, (n_desocupado / n_pea) * 100, NA_real_)
-  )
-
-ggplot(yungay_sf) +
-  geom_sf(aes(fill = pct_desempleo), color = "white", linewidth = 0.18) +
-  scale_fill_viridis_c(option = "magma", na.value = "#cbd5e1", name = "% Desempleo") +
-  theme_void()
-```
-
-::: takeaway-pill
-<strong>Limitación del mapa estático en el EDA:</strong> al observar una manzana destacada en el mapa estático, el investigador se pregunta: <em>"¿Cuál es su código? ¿Cuántos habitantes tiene? ¿Cómo se compara con el promedio del barrio?"</em>. Ahí entra la cartografía interactiva.
-:::
-
-------------------------------------------------------------------------
-
-## 5.1. Ejemplo Gráfico: Desempleo por Manzana en Barrio Yungay (`geom_sf`)
-
 ::::: columns
 ::: {.column width="42%"}
-Filtramos **Barrio Yungay** (`194` manzanas) y calculamos `% de desocupación` **solo** donde la PEA (`n_ocupado + n_desocupado`) es mayor a `0`:
+Permite visualizar de un vistazo dónde están las manzanas sin PEA (en gris) y la distribución de un indicador en **Barrio Yungay** (`194` manzanas):
 
 ```{r slide-51-plot-code}
 #| eval: false
 yungay_mzn <- mzn_stgo_utm |>
-  filter(barrio == "YUNGAY")
-
-yungay_lim <- barrios_stgo_utm |>
-  filter(BARRIO == "YUNGAY")
+  filter(barrio == "YUNGAY") |>
+  mutate(
+    n_pea = n_ocupado + n_desocupado,
+    pct_desempleo = if_else(
+      n_pea > 0, (n_desocupado / n_pea) * 100, NA_real_
+    )
+  )
 
 ggplot() +
   geom_sf(data = yungay_mzn,
           aes(fill = pct_desempleo),
           color = "white", linewidth = 0.16) +
-  geom_sf(data = yungay_lim,
-          fill = NA, color = "#0f172a",
-          linewidth = 0.75) +
   scale_fill_viridis_c(
-    option = "magma",
-    direction = -1,
-    limits = c(0, 18),
-    oob = scales::squish,
+    option = "magma", direction = -1,
+    limits = c(0, 18), oob = scales::squish,
     na.value = "#cbd5e1"
   )
 ```
+
+::: {.takeaway-pill}
+<strong>Limitación:</strong> al ver una manzana destacada, no podemos consultar su código o cifra exacta con el cursor. Para eso usamos <code>maplibre_view()</code>.
+:::
 :::
 
 ::: {.column width="58%"}
 ```{r slide-51-plot-render}
 #| echo: false
-#| fig-width: 7.2
-#| fig-height: 5.0
+#| fig-width: 7.4
+#| fig-height: 5.2
 #| fig-dpi: 180
 yungay_mzn <- mzn_stgo_utm |> filter(barrio == "YUNGAY")
 yungay_lim <- barrios_stgo_utm |> filter(BARRIO == "YUNGAY")
@@ -1095,13 +955,11 @@ ggplot() +
 :::
 :::::
 
-------------------------------------------------------------------------
-
 ## 5.2. Exploración Interactiva Rápida con `mapgl::maplibre_view()`
 
-::::: columns
-::: {.column width="42%"}
-Antes de programar un visor completo, **`maplibre_view()`** permite inspeccionar cualquier objeto `sf` en **una sola línea de código** con mapa base, leyenda automática y popup al hacer clic:
+:::::: columns
+:::: {.column width="42%"}
+Antes de programar un visor completo, **`maplibre_view()`** transforma cualquier objeto `sf` en un mapa interactivo WebGL en **una sola línea** con leyenda y popup automático:
 
 ```{r slide-52-codigo-demo}
 #| eval: false
@@ -1126,7 +984,7 @@ mzn_foco_web |>
 ::: takeaway-pill
 <strong>Regla de oro WebGL:</strong> selecciona solo las columnas que quieres inspeccionar en el popup y reproyecta siempre a <code>EPSG:4326</code>.
 :::
-:::
+::::
 
 ::: {.column width="58%"}
 ```{r slide-52-maplibre-view}
@@ -1148,119 +1006,24 @@ mzn_foco_web |>
     column = "escolaridad_18",
     palette = viridisLite::viridis,
     legend_position = "bottom-right",
-    height = "460px"
+    height = "500px"
   )
 ```
 :::
-:::::
-
-------------------------------------------------------------------------
-
-## 5.3. Personalización Multicapa y Tooltip HTML (`mapgl::maplibre()`)
-
-Cuando necesitamos **comparación multiescalar en el cursor** (manzana vs. barrio vs. comuna) y capas de referencia superpuestas, pasamos de `maplibre_view()` a `maplibre()`:
-
-```{r slide-53-codigo-demo}
-#| eval: false
-maplibre(bounds = barrios_stgo, style = carto_style("positron")) |>
-  add_fill_layer(
-    id           = "manzanas_fill",
-    source       = mzn_mapa,
-    fill_color   = interpolate(column = "prom_escolaridad18", values = cortes_esc, stops = paleta),
-    fill_opacity = 0.84,
-    tooltip      = "tooltip_html",
-    hover_options = list(fill_opacity = 0.98, fill_outline_color = "#111111")
-  ) |>
-  add_line_layer(id = "barrios_halo",  source = barrios_stgo, line_color = "#ffffff", line_width = 2.6) |>
-  add_line_layer(id = "barrios_borde", source = barrios_stgo, line_color = "#1e293b", line_width = 1.3) |>
-  add_symbol_layer(
-    id = "barrios_nombres", source = barrios_stgo,
-    text_field = c("get", "BARRIO"), text_size = 9.5,
-    text_color = "#0f172a", text_halo_color = "#ffffff", text_halo_width = 1.5
-  )
-```
-
-------------------------------------------------------------------------
-
-## 5.3. Visor Interactivo: Los 27 Barrios y 1.711 Manzanas de Santiago
-
-```{r slide-53-mapa-real}
-#| echo: false
-fmt_num <- function(x, digits = 1) {
-  format(round(x, digits), big.mark = ".", decimal.mark = ",", nsmall = digits, trim = TRUE)
-}
-
-prom_stgo_esc <- mean(mzn_stgo_sf$prom_escolaridad18_obs[mzn_stgo_sf$manzana_habitada], na.rm = TRUE)
-
-mzn_mapa_53 <- mzn_stgo_sf |>
-  mutate(
-    diff_b  = prom_escolaridad18 - barrio_esc,
-    signo_b = if_else(diff_b >= 0, paste0("+", fmt_num(diff_b, 1)), fmt_num(diff_b, 1)),
-    diff_s  = prom_escolaridad18 - prom_stgo_esc,
-    signo_s = if_else(diff_s >= 0, paste0("+", fmt_num(diff_s, 1)), fmt_num(diff_s, 1)),
-    tooltip_html = paste0(
-      "<div style='font-family:system-ui;font-size:12px;line-height:1.38;padding:6px 8px;min-width:240px;color:#1f2937;'>",
-      "<strong style='font-size:13px;color:#111827;'>Barrio: ", barrio, "</strong><br>",
-      "Manzana: <strong>", cod_mzn, "</strong><br>",
-      "Población: <strong>", fmt_num(n_per, 0), " hab.</strong> | Viviendas: <strong>", fmt_num(n_vp, 0), "</strong><br>",
-      "Condición: <strong>", condicion_censal, "</strong><hr style='margin:4px 0;'>",
-      "Escolaridad (18+): <strong>", fmt_num(prom_escolaridad18, 1), " años</strong><br>",
-      "Promedio Barrio: <strong>", fmt_num(barrio_esc, 1), " años</strong> (", signo_b, ")<br>",
-      "Promedio Santiago: <strong>", fmt_num(prom_stgo_esc, 1), " años</strong> (", signo_s, ")",
-      "</div>"
-    )
-  ) |>
-  select(cod_mzn, prom_escolaridad18, tooltip_html)
-
-cortes_esc <- as.numeric(quantile(mzn_mapa_53$prom_escolaridad18, probs = c(0.02, 0.50, 0.98), na.rm = TRUE))
-paleta_esc <- c("#3b0f70", "#de4968", "#fcfdbf")
-
-maplibre(bounds = barrios_stgo, style = carto_style("positron"), height = "520px") |>
-  add_fill_layer(
-    id                 = "manzanas_fill",
-    source             = mzn_mapa_53,
-    fill_color         = interpolate(column = "prom_escolaridad18", values = cortes_esc, stops = paleta_esc),
-    fill_opacity       = 0.84,
-    fill_outline_color = "rgba(255, 255, 255, 0.28)",
-    tooltip            = "tooltip_html",
-    hover_options      = list(fill_opacity = 0.98, fill_outline_color = "#111111")
-  ) |>
-  add_line_layer(id = "barrios_halo",  source = barrios_stgo, line_color = "#ffffff", line_width = 2.6, line_opacity = 0.65) |>
-  add_line_layer(id = "barrios_borde", source = barrios_stgo, line_color = "#1e293b", line_width = 1.3, line_opacity = 0.85) |>
-  add_symbol_layer(
-    id              = "barrios_nombres",
-    source          = barrios_stgo,
-    text_field      = c("get", "BARRIO"),
-    text_size       = 9.5,
-    text_color      = "#0f172a",
-    text_halo_color = "#ffffff",
-    text_halo_width = 1.5
-  ) |>
-  add_legend(
-    legend_title = "Escolaridad 18+ (años)",
-    type         = "continuous",
-    values       = round(cortes_esc, 1),
-    colors       = paleta_esc,
-    layer_id     = "manzanas_fill",
-    position     = "bottom-right",
-    interactive  = TRUE
-  ) |>
-  add_navigation_control(position = "top-right") |>
-  add_fullscreen_control(position = "top-right")
-```
-
-------------------------------------------------------------------------
+::::::
 
 ## Síntesis: Ruta de Trabajo del Investigador Espacial en R
 
 Los 5 pasos aprendidos hoy (`carto-social`):
 
-1. **Identificar el soporte espacial:** distinguir polígonos regionales, puntos y campos continuos.
-2. **Estandarizar el CRS (`EPSG:32719`):** medir áreas (`hab/ha`) y distancias en metros y validar topologías (`st_make_valid()`).
-3. **Seleccionar y filtrar polígonos:** combinar `dplyr::filter()` con predicados geométricos (`st_filter()`, `st_intersects()`, `st_buffer()`, `st_crop()`).
-4. **Diagnosticar anomalías en el EDA:** separar manzanas sin habitantes (`n_per == 0`) de manzanas habitadas y cruzar capas 1-a-1 mediante `st_point_on_surface()`.
-5. **Mapear con propósito:** mapas estáticos (`geom_sf()`), exploración rápida en 1 línea (`maplibre_view()`) y visores multicapa con tooltip (`maplibre()`).
+1.  **Identificar el soporte espacial:** distinguir polígonos regionales, puntos y campos continuos.
+2.  **Estandarizar el CRS (`EPSG:32719`):** medir áreas (`hab/ha`) y distancias en metros y validar topologías (`st_make_valid()`).
+3.  **Seleccionar y filtrar polígonos:** combinar `dplyr::filter()` con predicados geométricos (`st_filter()`, `st_intersects()`).
+4.  **Diagnosticar anomalías en el EDA:** identificar manzanas sin habitantes (`n_per == 0`) y cruzar capas 1-a-1 mediante `st_point_on_surface()`.
+5.  **Mapear con propósito:** mapas estáticos reproducibles (`geom_sf()`) y exploración interactiva rápida en 1 línea (`maplibre_view()`).
 
 <p style="margin-top:0.85rem;">
-  <a href="carto-social_practico.html" style="background:#f77f00;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block;font-size:0.88em;">💻 Ir a la Sesión Práctica en R (carto-social_practico)</a>
+
+<a href="carto-social_practico.html" style="background:#f77f00;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold;display:inline-block;font-size:0.88em;">💻 Ir a la Sesión Práctica en R (carto-social_practico)</a>
+
 </p>
