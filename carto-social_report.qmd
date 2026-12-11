@@ -52,8 +52,9 @@ execute:
 
 Este taller introduce a investigadores en el **pensamiento y análisis espacial** utilizando el entorno **R/RStudio**. A lo largo de la sesión, aprovecharemos la georreferenciación de las bases de datos tradicionales para comprender las **geografías de la desigualdad, la inseguridad y la cohesión social**. Mediante un flujo de trabajo práctico y reproducible, aprenderemos a manejar la geolocalización de los datos para así construir **cartografías tanto estáticas como interactivas**.
 
-::: {.callout-important}
+::: callout-important
 ### Objetivo Formativo: El Arte del *Data Wrangling* y el *EDA Espacial*
+
 Este curso constituye el **preámbulo metodológico** de [**Geovisor-IA**](https://territorio-numic.github.io/geovisor-ia/). Antes de diseñar tableros automatizados, un investigador social necesita responder preguntas fundamentales cuando abre por primera vez una cartografía censal o municipal:
 
 - *¿Cómo se estructura un objeto espacial (`sf`) por dentro y en qué se diferencia de un `data.frame` común?*
@@ -63,10 +64,12 @@ Este curso constituye el **preámbulo metodológico** de [**Geovisor-IA**](https
 :::
 
 <p style="margin-top: 0.8rem; margin-bottom: 1.2rem;">
-  <a href="carto-social_slide.html" target="_blank" class="btn btn-primary" role="button">🖥️ Abrir Presentación de Cátedra (Slides 16:9)</a>
+
+<a href="carto-social_slide.html" target="_blank" class="btn btn-primary" role="button">🖥️ Abrir Presentación de Cátedra (Slides 16:9)</a>
+
 </p>
 
----
+------------------------------------------------------------------------
 
 ## Módulo 1. Pensamiento Espacial y Naturaleza de los Datos Geográficos
 
@@ -78,41 +81,41 @@ En Sociología, Ciencia Política, Antropología Urbana, Trabajo Social y Econom
 
 Cuando ignoramos la localización geográfica de los datos tradicionales:
 
-1. **Ocultamos bolsones micro-territoriales de desigualdad:** Un barrio puede exhibir un promedio socioeconómico medio y, al mismo tiempo, concentrar en tres manzanas específicas un severo hacinamiento o arriendo informal sin contrato.
-2. **Perdemos el contexto ecológico del entorno:** La cohesión barrial y la percepción de inseguridad dependen no solo de las características internas del hogar, sino de la calidad de las veredas que rodean la manzana, la presencia de vegetación urbana y la cercanía a focos delictuales.
+1.  **Ocultamos bolsones micro-territoriales de desigualdad:** Un barrio puede exhibir un promedio socioeconómico medio y, al mismo tiempo, concentrar en tres manzanas específicas un severo hacinamiento o arriendo informal sin contrato.
+2.  **Perdemos el contexto ecológico del entorno:** La cohesión barrial y la percepción de inseguridad dependen no solo de las características internas del hogar, sino de la calidad de las veredas que rodean la manzana, la presencia de vegetación urbana y la cercanía a focos delictuales.
 
----
+------------------------------------------------------------------------
 
 ### 1.2. Datos Vectoriales vs. Datos Ráster (Fernández-Casal, Cap. 2.1)
 
 Siguiendo la sistematización del **Capítulo 2 (*Datos espaciales*) de Rubén Fernández-Casal**, en el análisis computacional distinguimos dos modelos de representación digital del territorio:
 
 | Modelo de Datos | Estructura Geométrica | Aplicación en Ciencias Sociales y Estudios Urbanos | Paquetes de Referencia en R |
-| :--- | :--- | :--- | :--- |
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | **Datos Vectoriales** | Emplean coordenadas exactas $(x, y)$ para definir las posiciones de objetos discretos mediante **puntos, líneas y polígonos**. Cada geometría está vinculada a una fila de atributos estadísticos. | **Manzanas censales (`POLYGON`)**, **límites de barrios (`MULTIPOLYGON`)**, ejes viales (`LINESTRING`) o ubicación exacta de equipamientos y delitos (`POINT`). | **`sf`** (*Simple Features*) |
 | **Datos Ráster** | Rejilla regular de celdas o píxeles (*arrays* o *data cubes* espaciales) que representa una **superficie continua**. Cada píxel almacena un valor medio o puntual del fenómeno en esa celda. | Imágenes satelitales de **temperatura superficial (islas de calor)**, índice de vegetación (`NDVI`), contaminación lumínica o modelos digitales de elevación. | **`terra`**, **`stars`** |
 
-<div class="concept-box">
+::: concept-box
 <strong>Criterio práctico al combinar soportes (Fernández-Casal, Cap. 2):</strong> En la investigación social urbana trabajamos mayoritariamente sobre un <strong>soporte vectorial poligonal</strong> (las <code>1.711</code> manzanas y <code>27</code> barrios de Santiago), al cual le transferimos mediciones provenientes de grillas continuas o catastros mediante operaciones geométricas en un mismo Sistema de Referencia de Coordenadas (<code>CRS</code>).
-</div>
+:::
 
----
+------------------------------------------------------------------------
 
 ### 1.3. Los Tres Tipos de Procesos Espaciales según su Soporte
 
-Dependiendo de las suposiciones sobre el **índice espacial $\mathbf{s} \in D$** (el dominio geográfico donde se observa el fenómeno), **Fernández-Casal (Cap. 2.1)** distingue tres familias de datos espaciales que convergen en nuestro estudio de la comuna de Santiago:
+Dependiendo de las suposiciones sobre el **índice espacial** $\mathbf{s} \in D$ (el dominio geográfico donde se observa el fenómeno), **Fernández-Casal (Cap. 2.1)** distingue tres familias de datos espaciales que convergen en nuestro estudio de la comuna de Santiago:
 
-1. **Procesos Reticulares o Regionales (*Areal / Lattice Data*, índice espacial discreto):**
-   - *Datos:* Límites de regiones o polígonos fijos (manzanas censales, barrios, comunas) con conteos o tasas agregadas asociadas.
-   - *En nuestro taller:* Los indicadores sociodemográficos y habitacionales del **Censo 2024** en las **`1.711` manzanas** y **`27` barrios** de Santiago (años de escolaridad, déficit cuantitativo de vivienda, hacinamiento, allegamiento, migración y envejecimiento).
-2. **Procesos Puntuales (*Point Patterns*, índice espacial aleatorio):**
-   - *Datos:* Coordenadas $(x, y)$ donde ocurre un evento (delitos reportados, accidentes viales, comercios), opcionalmente con valores asociados (*procesos marcados*) dentro de una ventana de observación.
-   - *En nuestro taller:* La **exposición delictual en el espacio público (`dim_seg`)** de la Matriz de Bienestar Humano Territorial (CIT), construida a partir de la densidad de eventos delictuales georreferenciados y resumida a nivel de manzana.
-3. **Procesos Geoestadísticos (*Continuous Fields*, índice espacial continuo):**
-   - *Datos:* Mediciones de una variable que varía continuamente en todo el espacio (temperatura, calidad del aire, cobertura vegetal), a partir de las cuales se estima una superficie continua o un promedio zonal por área (*block averaging*).
-   - *En nuestro taller:* El **disconfort ambiental (`dim_amb`)**, que captura la carencia de cobertura vegetal (NDVI satelital) y la amplitud térmica superficial sobre cada manzana de Santiago.
+1.  **Procesos Reticulares o Regionales (*Areal / Lattice Data*, índice espacial discreto):**
+    - *Datos:* Límites de regiones o polígonos fijos (manzanas censales, barrios, comunas) con conteos o tasas agregadas asociadas.
+    - *En nuestro taller:* Los indicadores sociodemográficos y habitacionales del **Censo 2024** en las **`1.711` manzanas** y **`27` barrios** de Santiago (años de escolaridad, déficit cuantitativo de vivienda, hacinamiento, allegamiento, migración y envejecimiento).
+2.  **Procesos Puntuales (*Point Patterns*, índice espacial aleatorio):**
+    - *Datos:* Coordenadas $(x, y)$ donde ocurre un evento (delitos reportados, accidentes viales, comercios), opcionalmente con valores asociados (*procesos marcados*) dentro de una ventana de observación.
+    - *En nuestro taller:* La **exposición delictual en el espacio público (`dim_seg`)** de la Matriz de Bienestar Humano Territorial (CIT), construida a partir de la densidad de eventos delictuales georreferenciados y resumida a nivel de manzana.
+3.  **Procesos Geoestadísticos (*Continuous Fields*, índice espacial continuo):**
+    - *Datos:* Mediciones de una variable que varía continuamente en todo el espacio (temperatura, calidad del aire, cobertura vegetal), a partir de las cuales se estima una superficie continua o un promedio zonal por área (*block averaging*).
+    - *En nuestro taller:* El **disconfort ambiental (`dim_amb`)**, que captura la carencia de cobertura vegetal (NDVI satelital) y la amplitud térmica superficial sobre cada manzana de Santiago.
 
----
+------------------------------------------------------------------------
 
 ## Módulo 2. Anatomía del Paquete `sf` y Sistemas de Coordenadas (`CRS`)
 
@@ -127,30 +130,30 @@ La gran ventaja de `sf` para quienes vienen de las ciencias sociales es que **un
 - Una **columna especial de tipo lista (`sfc`)** —llamada habitualmente `geometry` o `shape`— almacena las coordenadas de los vértices del polígono de esa fila.
 
 | Componente en `sf` | Nombre Técnico | ¿Qué almacena exactamente? | Funciones Principales (`st_*`) |
-| :--- | :--- | :--- | :--- |
+|:-----------------|:-----------------|:-----------------|:-----------------|
 | **`sfg`** | *Simple Feature Geometry* | La geometría individual de **una sola observación** (`POINT`, `LINESTRING`, `POLYGON`, `MULTIPOLYGON`), impresa en texto estándar **WKT** (*Well-Known Text*). | `st_point()`, `st_polygon()`, `st_multipolygon()` |
 | **`sfc`** | *Simple Feature Geometry List-Column* | La **columna completa** que reúne todos los objetos `sfg`, junto con el sistema de coordenadas (`CRS`) y el rectángulo delimitador (`bbox`). | `st_geometry(x)`, `st_sfc()`, `st_bbox(x)` |
 | **`sf`** | *Simple Feature Object* | El **`data.frame` completo** que une la tabla de atributos con la columna geométrica `sfc`. | `st_read()`, `st_as_sf()`, `st_drop_geometry()` |
 
----
+------------------------------------------------------------------------
 
 ### 2.2. Sistemas de Referencia de Coordenadas (`CRS`): Geodésico vs. Proyectado
 
 Como explica **Fernández-Casal (Cap. 2.2.1)**, las coordenadas $(x, y)$ carecen de significado geográfico si no conocemos su **Sistema de Referencia de Coordenadas (`CRS`)**:
 
-1. **CRS Geodésicos / Geográficos (en grados angulares):**
-   - Localizan puntos sobre un elipsoide tridimensional mediante **Longitud ($\lambda$, Este-Oeste)** y **Latitud ($\phi$, Norte-Sur)** en grados decimales.
-   - **Estándar en Chile y el mundo:** **`WGS84` (`EPSG:4326`)**. Es el sistema nativo del GPS y el formato exigido por las librerías de cartografía web interactiva (`mapgl`, `leaflet`).
-   - **Advertencia crítica:** En la latitud de Santiago ($\approx 33,45^\circ\text{ S}$), un grado de longitud ($\approx 93\text{ km}$) **no mide lo mismo** que un grado de latitud ($\approx 111\text{ km}$). Por tanto, no debes calcular áreas en hectáreas ni buffers en metros directamente en `EPSG:4326`.
-2. **CRS Proyectados / Cartesianos (en metros planos):**
-   - Proyectan la superficie curva de la Tierra sobre un plano cartesiano bidimensional $(X, Y)$ expresado en **metros**, permitiendo aplicar la distancia euclídea $d = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$ y calcular superficies exactas en $\text{m}^2$.
-   - **Estándar para Santiago y Chile Central:** **UTM Huso 19 Sur (`EPSG:32719` / SIRGAS-Chile)**.
+1.  **CRS Geodésicos / Geográficos (en grados angulares):**
+    - Localizan puntos sobre un elipsoide tridimensional mediante **Longitud (**$\lambda$, Este-Oeste) y **Latitud (**$\phi$, Norte-Sur) en grados decimales.
+    - **Estándar en Chile y el mundo:** **`WGS84` (`EPSG:4326`)**. Es el sistema nativo del GPS y el formato exigido por las librerías de cartografía web interactiva (`mapgl`, `leaflet`).
+    - **Advertencia crítica:** En la latitud de Santiago ($\approx 33,45^\circ\text{ S}$), un grado de longitud ($\approx 93\text{ km}$) **no mide lo mismo** que un grado de latitud ($\approx 111\text{ km}$). Por tanto, no debes calcular áreas en hectáreas ni buffers en metros directamente en `EPSG:4326`.
+2.  **CRS Proyectados / Cartesianos (en metros planos):**
+    - Proyectan la superficie curva de la Tierra sobre un plano cartesiano bidimensional $(X, Y)$ expresado en **metros**, permitiendo aplicar la distancia euclídea $d = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$ y calcular superficies exactas en $\text{m}^2$.
+    - **Estándar para Santiago y Chile Central:** **UTM Huso 19 Sur (`EPSG:32719` / SIRGAS-Chile)**.
 
-<div class="eda-alert">
-<strong>Error frecuente al iniciar en R espacial:</strong> Asignar un CRS con <code>st_crs(x) &lt;- 32719</code> o <code>st_set_crs(x, 32719)</code> <strong>NO reproyecta las coordenadas</strong>; solo cambia la etiqueta metadato dejando los números en grados (corrompiendo el objeto). Para transformar matemáticamente las coordenadas de un sistema a otro, <strong>siempre debes usar <code>st_transform(x, 32719)</code></strong>.
-</div>
+::: eda-alert
+<strong>Error frecuente al iniciar en R espacial:</strong> Asignar un CRS con <code>st_crs(x) \<- 32719</code> o <code>st_set_crs(x, 32719)</code> <strong>NO reproyecta las coordenadas</strong>; solo cambia la etiqueta metadato dejando los números en grados (corrompiendo el objeto). Para transformar matemáticamente las coordenadas de un sistema a otro, <strong>siempre debes usar <code>st_transform(x, 32719)</code></strong>.
+:::
 
----
+------------------------------------------------------------------------
 
 ### 2.3. Práctica 1: Inspección de Objetos `sf` y Reproyección en la Comuna de Santiago
 
@@ -223,7 +226,7 @@ tibble(
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ## Módulo 3. Data Wrangling Espacial: Selección, Filtrado y Cruces de Polígonos
 
@@ -233,9 +236,9 @@ Una vez que nuestras capas están en el mismo sistema proyectado (`EPSG:32719`),
 
 ¿Cómo sabemos a cuál de los **`27` barrios de Santiago** pertenece cada una de las **`1.711` manzanas censales** si la tabla del INE no incluye la columna municipal `BARRIO`?
 
-<div class="wrangle-tip">
+::: wrangle-tip
 <strong>Lección de Data Wrangling Espacial:</strong> Si ejecutas <code>st_join(censo_stgo_utm, barrios_stgo_utm, join = st_intersects)</code> directamente entre polígonos, las manzanas cuyos bordes rozan la línea divisoria de dos barrios harán intersección con ambos y <strong>duplicarán filas en tu base censal</strong> (inflando artificialmente la población total de la comuna). La solución rigurosa consiste en extraer el <strong>punto interior garantizado (<code>st_point_on_surface</code>)</strong> de cada manzana y cruzar ese punto contra los polígonos barriales.
-</div>
+:::
 
 ```{r mod3-cruces-espaciales}
 # 1. Carga de fuentes complementarias en EPSG:32719 (CIT-MBHT y Catastro de Veredas SIEDU)
@@ -316,18 +319,16 @@ censo_stgo_utm <- censo_stgo_utm |>
   left_join(veredas_mzn_ponderada, by = "cod_mzn")
 ```
 
----
+------------------------------------------------------------------------
 
 ### 3.2. Cómo Seleccionar y Filtrar Polígonos: Atributos vs. Predicados Espaciales
 
 En el análisis diario, un investigador necesita **recortar o seleccionar subconjuntos de polígonos** bajo dos lógicas complementarias (Fernández-Casal, Cap. 2.2.2 y 2.4.2):
 
-1. **Filtrado por Atributos (`dplyr::filter`):** Seleccionamos filas según condiciones lógicas sobre la tabla de datos (ej. `barrio == "MATTA SUR"`, `n_per == 0` o `densidad_mzn > 400`).
-2. **Filtrado Espacial por Geometría (`sf::st_filter`, `st_buffer`, `st_crop`):** Seleccionamos los polígonos de una capa `x` que cumplen una relación topológica con otra geometría `y` (`st_intersects`, `st_within`, `st_touches`).
+1.  **Filtrado por Atributos (`dplyr::filter`):** Seleccionamos filas según condiciones lógicas sobre la tabla de datos (ej. `barrio == "MATTA SUR"`, `n_per == 0` o `densidad_mzn > 400`).
+2.  **Filtrado Espacial por Geometría (`sf::st_filter`, `st_buffer`, `st_crop`):** Seleccionamos los polígonos de una capa `x` que cumplen una relación topológica con otra geometría `y` (`st_intersects`, `st_within`, `st_touches`).
 
-Veamos un ejemplo práctico y visual: supongamos que queremos estudiar el **Barrio Huemul** y seleccionar automáticamente:
-- **(A)** Las manzanas que están **dentro del Barrio Huemul** (`barrio == "HUEMUL"`).
-- **(B)** Todas las manzanas de barrios vecinos que se encuentran en un **anillo (buffer) de `400` metros** alrededor del perímetro de Huemul (`st_buffer(dist = 400)` + `st_filter()`).
+Veamos un ejemplo práctico y visual: supongamos que queremos estudiar el **Barrio Huemul** y seleccionar automáticamente: - **(A)** Las manzanas que están **dentro del Barrio Huemul** (`barrio == "HUEMUL"`). - **(B)** Todas las manzanas de barrios vecinos que se encuentran en un **anillo (buffer) de `400` metros** alrededor del perímetro de Huemul (`st_buffer(dist = 400)` + `st_filter()`).
 
 ```{r mod3-ejemplo-filtro-buffer, fig.width=9.5, fig.height=5.2}
 # 1. Seleccionar el polígono del Barrio Huemul en EPSG:32719 (metros)
@@ -391,7 +392,7 @@ ggplot() +
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ## Módulo 4. Análisis Exploratorio de Datos Espaciales (EDA): ¿Qué Problemas Debemos Buscar?
 
@@ -399,24 +400,28 @@ Como enfatiza **Fernández-Casal (Cap. 2.5, *Análisis exploratorio de datos esp
 
 Cuando un investigador social explora por primera vez una cartografía censal a escala de manzana, se enfrenta a **tres problemas clásicos** que analizamos a continuación sobre las `1.711` manzanas de Santiago.
 
----
+------------------------------------------------------------------------
 
 ### 4.1. Problema 1: Manzanas sin Habitantes (`n_per == 0`, Ceros Estructurales)
 
 Si contamos cuántas manzanas de la comuna de Santiago tienen población igual a cero en el Censo 2024, encontramos un hallazgo sorprendente para quien solo mira tablas agregadas: **de las `1.711` manzanas de la comuna, `419` manzanas (`24,5%`) registran `n_per == 0`**.
 
 - **¿Son errores del Censo?** En absoluto. En una comuna central y pericentral como Santiago, esas `419` manzanas corresponden a:
-  1. **Grandes parques y áreas verdes:** Parque O'Higgins, Parque Quinta Normal, Cerro Santa Lucía, Parque Forestal, Parque de los Reyes, Parque Almagro.
-  2. **Equipamientos institucionales, de salud o educación:** Palacio de La Moneda, ministerios del Centro Cívico, campus universitarios, hospitales (San Borja Arriarán, Posta Central), recintos penitenciarios o militares.
-  3. **Manzanas de uso exclusivamente comercial, de oficinas o industrial/bodegaje** donde no pernoctan hogares residentes.
+  1.  **Grandes parques y áreas verdes:** Parque O'Higgins, Parque Quinta Normal, Cerro Santa Lucía, Parque Forestal, Parque de los Reyes, Parque Almagro.
+  2.  **Equipamientos institucionales, de salud o educación:** Palacio de La Moneda, ministerios del Centro Cívico, campus universitarios, hospitales (San Borja Arriarán, Posta Central), recintos penitenciarios o militares.
+  3.  **Manzanas de uso exclusivamente comercial, de oficinas o industrial/bodegaje** donde no pernoctan hogares residentes.
 
-<div class="eda-alert">
+::: eda-alert
 <strong>¿Qué ocurre si no detectas las manzanas con <code>n_per == 0</code> en tu EDA?</strong>
+
 <ul>
-  <li>Al dividir <code>(n_inmigrantes / n_per) * 100</code>, R divide <code>0 / 0</code> y genera <strong><code>NaN</code></strong>.</li>
-  <li>En variables como el promedio de escolaridad (<code>prom_escolaridad18</code>), el archivo censal original suele codificar las manzanas deshabitadas con el número <strong><code>0</code></strong>. Si promedias un barrio sin filtrar antes <code>n_per &gt; 0 &amp; prom_escolaridad18 &gt; 0</code>, ¡les estarás atribuyendo 0 años de escolaridad a los parques y oficinas, hundiendo artificialmente la escolaridad media del barrio!</li>
+
+<li>Al dividir <code>(n_inmigrantes / n_per) \* 100</code>, R divide <code>0 / 0</code> y genera <strong><code>NaN</code></strong>.</li>
+
+<li>En variables como el promedio de escolaridad (<code>prom_escolaridad18</code>), el archivo censal original suele codificar las manzanas deshabitadas con el número <strong><code>0</code></strong>. Si promedias un barrio sin filtrar antes <code>n_per \> 0 & prom_escolaridad18 \> 0</code>, ¡les estarás atribuyendo 0 años de escolaridad a los parques y oficinas, hundiendo artificialmente la escolaridad media del barrio!</li>
+
 </ul>
-</div>
+:::
 
 Veamos en vivo el diagnóstico de manzanas habitadas vs. deshabitadas a través de los **27 barrios de Santiago**:
 
@@ -501,7 +506,7 @@ ggplot() +
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ### 4.2. Problema 2: Inestabilidad por Pequeños Denominadores y Asimetría Estadística
 
@@ -509,8 +514,8 @@ Siguiendo la pauta de **Fernández-Casal (Cap. 2.5)**, el segundo paso del EDA c
 
 En datos de áreas pequeñas (manzanas), cuando calculamos un porcentaje como el **Déficit Cuantitativo de Vivienda (`(n_deficit_cuantitativo / n_vp) * 100`)** o el **Arriendo sin Contrato (`(n_tenencia_arrendada_sin_contrato / n_hog) * 100`)**, aparecen dos fenómenos estadísticos:
 
-1. **Asimetría positiva pronunciada (*Right-skewed distribution*):** La mayoría de las manzanas se concentra entre `0%` y `15%`, pero existe una cola derecha de manzanas con valores entre `50%` y `100%`.
-2. **Efecto de pequeño denominador:** En manzanas mixtas (comerciales/industriales) donde solo existen `1`, `2` o `3` viviendas particulares (`n_vp < 5`), basta que `1` vivienda presente déficit para que la tasa salte al `33,3%`, `50%` o `100%`.
+1.  **Asimetría positiva pronunciada (*Right-skewed distribution*):** La mayoría de las manzanas se concentra entre `0%` y `15%`, pero existe una cola derecha de manzanas con valores entre `50%` y `100%`.
+2.  **Efecto de pequeño denominador:** En manzanas mixtas (comerciales/industriales) donde solo existen `1`, `2` o `3` viviendas particulares (`n_vp < 5`), basta que `1` vivienda presente déficit para que la tasa salte al `33,3%`, `50%` o `100%`.
 
 Observa cómo cambia el diagnóstico estadístico y cómo se comporta la distribución cuando comparamos los valores observados y el recorte intercuantílico (`P2–P98`):
 
@@ -562,19 +567,23 @@ mzn_eda_vars |>
   theme(legend.position = "top", plot.title = element_text(face = "bold"))
 ```
 
----
+------------------------------------------------------------------------
 
 ### 4.3. Tratamiento de `NA` Espaciales: Estadística Observada vs. Continuidad Visual (`st_nearest_feature`)
 
 Una vez diagnosticadas las `419` manzanas sin habitantes (`n_per == 0`), ¿cómo debemos tratarlas cuando construimos nuestras cartografías?
 
-<div class="wrangle-tip">
+::: wrangle-tip
 <strong>Regla Metodológica Dual (NUMIC):</strong>
+
 <ol>
-  <li><strong>Para los promedios barriales y comunales:</strong> Calculamos las medias usando <strong>exclusivamente las manzanas con denominador válido</strong> (<code>n_per &gt; 0</code>, <code>n_vp &gt; 0</code> o <code>n_hog &gt; 0</code>), sin contaminar la estadística con ceros falsos ni con valores imputados.</li>
-  <li><strong>Para la visualización continua en mapas coropléticos o para auditar el estado real en el Tooltip:</strong> En un visor de diagnóstico podemos mostrar explícitamente la condición de la manzana en el <strong>Tooltip</strong> (indicando si es una manzana habitada o si su color fue imputado desde la manzana habitada más cercana mediante <code>st_nearest_feature()</code>).</li>
+
+<li><strong>Para los promedios barriales y comunales:</strong> Calculamos las medias usando <strong>exclusivamente las manzanas con denominador válido</strong> (<code>n_per \> 0</code>, <code>n_vp \> 0</code> o <code>n_hog \> 0</code>), sin contaminar la estadística con ceros falsos ni con valores imputados.</li>
+
+<li><strong>Para la visualización continua en mapas coropléticos o para auditar el estado real en el Tooltip:</strong> En un visor de diagnóstico podemos mostrar explícitamente la condición de la manzana en el <strong>Tooltip</strong> (indicando si es una manzana habitada o si su color fue imputado desde la manzana habitada más cercana mediante <code>st_nearest_feature()</code>).</li>
+
 </ol>
-</div>
+:::
 
 ```{r mod4-preparacion-base-completa}
 # Función de imputación espacial por vecino más cercano (sf::st_nearest_feature)
@@ -651,7 +660,7 @@ mzn_stgo_sf <- mzn_stgo_sf |>
   left_join(resumen_barrios, by = "barrio")
 ```
 
----
+------------------------------------------------------------------------
 
 ## Módulo 5. Cartografías Estáticas e Interactivas con Tooltip
 
@@ -696,7 +705,7 @@ ggplot() +
   )
 ```
 
----
+------------------------------------------------------------------------
 
 ### 5.2. Cartografía Interactiva con Tooltip Multicapa (`mapgl`): Explorando la Desigualdad, la Inseguridad y la Cohesión Social
 
@@ -704,10 +713,10 @@ El mapa estático muestra el patrón macro-urbano (la clara gradiente centro-ori
 
 Para ello construimos **visores interactivos con Tooltip HTML** en `mapgl`. Al pasar el cursor sobre cualquier manzana en los cuatro mapas siguientes, el **tooltip** te mostrará en tiempo real:
 
-1. **Identificación territorial:** Nombre del **Barrio** (de los 27 de Santiago) y código único de la **Manzana (`cod_mzn`)**.
-2. **Diagnóstico EDA de poblamiento:** Condición censal (`Habitada` vs. `Sin residentes n_per = 0`), número exacto de **habitantes (`n_per`)**, **viviendas (`n_vp`)**, **hogares (`n_hog`)** y **densidad residencial (`hab/ha`)**.
-3. **Comparación multiescalar automática:** Valor del indicador principal en la manzana, comparado en puntos porcentuales (`±pp`) o años frente al **Promedio de su Barrio** y al **Promedio de Santiago**.
-4. **Indicadores secundarios de contexto:** Variables complementarias de la dimensión para entender qué explica el valor de esa manzana sin necesidad de gráficos adicionales.
+1.  **Identificación territorial:** Nombre del **Barrio** (de los 27 de Santiago) y código único de la **Manzana (`cod_mzn`)**.
+2.  **Diagnóstico EDA de poblamiento:** Condición censal (`Habitada` vs. `Sin residentes n_per = 0`), número exacto de **habitantes (`n_per`)**, **viviendas (`n_vp`)**, **hogares (`n_hog`)** y **densidad residencial (`hab/ha`)**.
+3.  **Comparación multiescalar automática:** Valor del indicador principal en la manzana, comparado en puntos porcentuales (`±pp`) o años frente al **Promedio de su Barrio** y al **Promedio de Santiago**.
+4.  **Indicadores secundarios de contexto:** Variables complementarias de la dimensión para entender qué explica el valor de esa manzana sin necesidad de gráficos adicionales.
 
 ```{r mod5-funciones-tooltip}
 fmt_num <- function(x, digits = 1) {
@@ -774,8 +783,7 @@ crear_visor_tooltip_stgo <- function(sf_data, col_var, cortes, paleta, titulo_le
 
 Explora a continuación las cuatro pestañas interactivas pasando el cursor sobre las manzanas de cualquier barrio de Santiago:
 
-::: {.panel-tabset}
-
+::: panel-tabset
 #### 1. Auditoría EDA (Poblamiento y Densidad)
 
 ```{r visor-1-eda-densidad}
@@ -945,22 +953,22 @@ crear_visor_tooltip_stgo(
   titulo_leyenda = "Disconfort Ambiental (%)"
 )
 ```
-
 :::
 
----
+------------------------------------------------------------------------
 
 ## Síntesis de Aprendizajes y Continuación hacia *Geovisor-IA*
 
 A lo largo de este taller hemos recorrido el ciclo completo de preparación y exploración de datos espaciales en R:
 
-1. **Comprendimos la estructura del dato geográfico (Fernández-Casal, Cap. 2):** Distinguimos entre vectores y rásters, y entre procesos regionales (Censo), puntuales (delitos) y continuos (temperatura/vegetación).
-2. **Dominamos el paquete `sf` y los `CRS`:** Aprendimos cómo conviven los atributos tabulares con la columna geométrica `sfc`, y por qué siempre proyectamos a **`EPSG:32719` (metros)** para medir áreas (`hab/ha`), distancias y buffers antes de pasar a **`EPSG:4326` (grados)** para la web.
-3. **Seleccionamos y filtramos polígonos con precisión:** Combinamos `dplyr::filter()` con predicados geométricos (`st_filter()`, `st_intersects()`, `st_buffer()`) y cruces por punto interior (`st_point_on_surface()`).
-4. **Auditamos problemas reales en el EDA espacial:** Identificamos las **`419` manzanas sin habitantes (`n_per == 0`)** de la comuna de Santiago, protegimos los promedios barriales frente a ceros estructurales y controlamos el efecto de los pequeños denominadores en la escala cromática (`P2–P98`).
-5. **Construimos cartografías estáticas (`ggplot2::geom_sf`) e interactivas con Tooltip (`mapgl`):** Transformamos el mapa en un instrumento de inspección micro-territorial para comprender las geografías de la desigualdad, la inseguridad y la cohesión social.
+1.  **Comprendimos la estructura del dato geográfico (Fernández-Casal, Cap. 2):** Distinguimos entre vectores y rásters, y entre procesos regionales (Censo), puntuales (delitos) y continuos (temperatura/vegetación).
+2.  **Dominamos el paquete `sf` y los `CRS`:** Aprendimos cómo conviven los atributos tabulares con la columna geométrica `sfc`, y por qué siempre proyectamos a **`EPSG:32719` (metros)** para medir áreas (`hab/ha`), distancias y buffers antes de pasar a **`EPSG:4326` (grados)** para la web.
+3.  **Seleccionamos y filtramos polígonos con precisión:** Combinamos `dplyr::filter()` con predicados geométricos (`st_filter()`, `st_intersects()`, `st_buffer()`) y cruces por punto interior (`st_point_on_surface()`).
+4.  **Auditamos problemas reales en el EDA espacial:** Identificamos las **`419` manzanas sin habitantes (`n_per == 0`)** de la comuna de Santiago, protegimos los promedios barriales frente a ceros estructurales y controlamos el efecto de los pequeños denominadores en la escala cromática (`P2–P98`).
+5.  **Construimos cartografías estáticas (`ggplot2::geom_sf`) e interactivas con Tooltip (`mapgl`):** Transformamos el mapa en un instrumento de inspección micro-territorial para comprender las geografías de la desigualdad, la inseguridad y la cohesión social.
 
-::: {.callout-tip}
+::: callout-tip
 ### Continúa en el Curso 2: *Geovisor-IA*
+
 Con estas bases de *Data Wrangling* y *EDA espacial*, puedes avanzar directamente al segundo curso: [**Construcción de Geovisores Territoriales con R, Quarto e IA (`geovisor-ia`)**](https://territorio-numic.github.io/geovisor-ia/), donde abordamos cómo integrar múltiples componentes interactivos y dirigir asistentes de IA mediante *Prompt Engineering* avanzado.
 :::
