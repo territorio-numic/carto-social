@@ -25,10 +25,10 @@ format:
       text: |
         <style>
         .reveal {
-          font-size: 27px !important;
+          font-size: 30px !important;
         }
         .reveal .slides section {
-          padding-top: 0.1rem !important;
+          padding-top: 0.08rem !important;
         }
         .reveal h1 {
           font-size: 1.9em !important;
@@ -38,35 +38,40 @@ format:
         .reveal h2 {
           font-size: 1.24em !important;
           line-height: 1.16 !important;
-          margin-bottom: 0.28em !important;
+          margin-bottom: 0.34em !important;
           border-bottom: 2px solid rgba(247, 127, 0, 0.65);
-          padding-bottom: 0.12em;
+          padding-bottom: 0.14em;
         }
         .reveal h3 {
-          font-size: 1.0em !important;
-          margin-bottom: 0.20em !important;
+          font-size: 1.04em !important;
+          margin-bottom: 0.26em !important;
           color: #93c5fd !important;
         }
         .reveal p, .reveal li {
-          font-size: 0.82em !important;
-          line-height: 1.30 !important;
-          margin-bottom: 0.20em !important;
+          font-size: 0.88em !important;
+          line-height: 1.38 !important;
+          margin-bottom: 0.28em !important;
         }
         .reveal ul, .reveal ol {
-          margin-bottom: 0.26em !important;
+          margin-bottom: 0.32em !important;
+        }
+        .reveal .columns {
+          display: flex !important;
+          align-items: center !important;
+          margin-top: 0.2em !important;
         }
         .reveal table {
-          font-size: 0.74em !important;
-          margin: 0.28em auto !important;
+          font-size: 0.78em !important;
+          margin: 0.36em auto !important;
           width: 100% !important;
         }
         .reveal table th, .reveal table td {
-          padding: 0.28em 0.45em !important;
-          line-height: 1.22 !important;
+          padding: 0.34em 0.50em !important;
+          line-height: 1.28 !important;
           vertical-align: middle !important;
         }
         .reveal div.sourceCode {
-          margin: 0.26em 0 !important;
+          margin: 0.28em 0 !important;
           border: 1px solid rgba(148, 163, 184, 0.35) !important;
           border-radius: 8px !important;
           box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
@@ -75,36 +80,37 @@ format:
         .reveal pre.sourceCode {
           width: 100% !important;
           margin: 0 !important;
-          font-size: 0.72em !important;
-          line-height: 1.32 !important;
+          font-size: 0.76em !important;
+          line-height: 1.36 !important;
         }
         .reveal .columns pre,
         .reveal .columns pre.sourceCode {
-          font-size: 0.62em !important;
+          font-size: 0.66em !important;
+          line-height: 1.34 !important;
         }
         .reveal pre code,
         .reveal pre.sourceCode code {
           font-size: 1em !important;
-          line-height: 1.32 !important;
-          max-height: 520px !important;
-          padding: 0.62em 0.85em !important;
+          line-height: 1.36 !important;
+          max-height: 530px !important;
+          padding: 0.64em 0.88em !important;
         }
         .reveal .callout {
-          font-size: 0.80em !important;
-          margin-top: 0.28em !important;
-          margin-bottom: 0.28em !important;
+          font-size: 0.86em !important;
+          margin-top: 0.36em !important;
+          margin-bottom: 0.36em !important;
         }
         .reveal .callout .callout-body {
-          padding: 0.35em 0.70em !important;
+          padding: 0.40em 0.75em !important;
         }
         .takeaway-pill {
           background: rgba(247, 127, 0, 0.14);
           border-left: 4px solid #f77f00;
-          padding: 0.40em 0.80em;
+          padding: 0.48em 0.88em;
           border-radius: 0 6px 6px 0;
-          font-size: 0.78em;
-          line-height: 1.30;
-          margin-top: 0.32em;
+          font-size: 0.84em;
+          line-height: 1.36;
+          margin-top: 0.38em;
         }
         .reveal aside,
         .reveal aside.footnotes,
@@ -129,8 +135,8 @@ format:
         .reveal .cell-output-display img {
           border-radius: 8px;
           box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-          max-height: 520px;
-          width: auto;
+          max-height: 545px !important;
+          width: auto !important;
         }
         </style>
         <script>
@@ -343,7 +349,7 @@ La georreferenciación *ubica* los datos, la cartografía los *representa* y las
 :::
 
 ::: {.column width="42%"}
-![](images/paste-12.png){fig-align="center" style="max-height: 470px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
+![](images/paste-12.png){fig-align="center" style="max-height: 510px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
 :::
 :::::
 
@@ -357,7 +363,7 @@ La georreferenciación *ubica* los datos, la cartografía los *representa* y las
 
 ::::::: columns
 ::: {.column width="66%"}
-![](images/stgo-comparacion.png){fig-align="center" style="max-height: 520px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
+![](images/stgo-comparacion.png){fig-align="center" style="max-height: 540px; width: auto; background: white; padding: 6px; border-radius: 8px;"}
 :::
 
 ::::: {.column width="34%"}
@@ -385,11 +391,12 @@ La georreferenciación es clave porque permite evaluar cómo influyen la ubicaci
 
 [^4]: Aguinis, H., Gottfredson, R. K., & Culpepper, S. A. (2013). Best-practice recommendations for estimating cross-level interaction effects using multilevel modeling. *Journal of Management*, *39*(6), 1490–1528. <https://doi.org/10.1177/0149206313478188>
 
+![](images/dependencia-espacial.jpeg)
+
 ------------------------------------------------------------------------
 
 ## ¿Por qué usar datos espaciales? Perspectiva sociológica
 
-::: callout-tip
 ### Espacio y formación de vínculos sociales (Small & Adler, 2019)
 
 - **Las características del espacio generan oportunidades para los encuentros cotidianos (*meeting*), lo que aumenta la probabilidad de formar un vínculo (*mating*).**[^5]
@@ -400,12 +407,13 @@ La georreferenciación es clave porque permite evaluar cómo influyen la ubicaci
   - **Composición** (*cualidades*) del entorno (ej. parques, cafés, plazas, comercios o equipamiento).
   - **Configuración** (*segmentación*) a partir de límites y caminos (*pathways*) físicos (ej. rejas, autopistas, puentes o grandes avenidas).
 
-> *"No mating without meeting"* (Völker et al., 2007, p. 101), *and no meeting without **setting**.*[^6]
-:::
-
 [^5]: Small, M. L., & Adler, L. (2019). The role of space in the formation of social ties. *Annual Review of Sociology*, *45*(1), 111–132. <https://doi.org/10.1146/annurev-soc-073018-022707>
 
+> *"No mating without meeting"* (Völker et al., 2007, p. 101)[^6], *and no meeting without **setting**.*
+
 [^6]: Völker, B., Flap, H., & Lindenberg, S. (2007). When are neighbourhoods communities? Community in Dutch neighbourhoods. *European Sociological Review*, *23*(1), 99–114. <https://doi.org/10.1093/esr/jcl022>
+
+![](images/paste-17.png)
 
 # Parte 1. Tipos de Datos y Procesos Espaciales {background-color="#0f172a"}
 
@@ -442,7 +450,7 @@ Según las suposiciones sobre el **soporte**, distinguimos tres tipos de proceso
 
 ## Ejemplo: Sector Lo Cañas (Armonización de Soportes)
 
-![](images/locanas-compo.png){fig-align="center" style="max-height: 530px; width: auto; border-radius: 8px;"}
+![](images/locanas-compo.png){fig-align="center" style="max-height: 540px; width: auto; border-radius: 8px;"}
 
 ::: takeaway-pill
 Un mismo territorio combina **ejes viales** (líneas), **manzanas y predios** (polígonos), **paradas o eventos** (puntos) y **superficies continuas** (vegetación/temperatura ráster).
@@ -460,7 +468,7 @@ En GISc existen diferentes modelos y estándares para almacenar y acceder a dato
 
 En R, el paquete **`sf`** (Pebesma, 2018)[^7] extiende el `data.frame` o `tibble` añadiendo una columna especial de tipo lista (`sfc`) que guarda la geometría de cada fila. Se integra con **`tidyverse`** y sus funciones inician con **`st_`** (*spatial type*).
 
-![](images/paste-1.png){fig-align="center" style="max-height: 225px; width: auto; background: white; padding: 4px; border-radius: 6px;"}
+![](images/paste-1.png){fig-align="center" style="max-height: 235px; width: auto; background: white; padding: 4px; border-radius: 6px;"}
 :::
 
 ::: {.column width="52%"}
@@ -469,11 +477,11 @@ En R, el paquete **`sf`** (Pebesma, 2018)[^7] extiende el `data.frame` o `tibble
 | **1. `sfc`** (*List-Column*) | **Columna de geometrías** que reúne cada figura en formato *Well-Known Text* (`WKT`: `POINT`, `LINESTRING`, `POLYGON`, `MULTIPOLYGON`), junto con el `CRS` y la caja delimitadora (`bbox`). | `st_geometry(x)`, `st_sfc()`, `st_point()`, `st_polygon()` |
 | **2. `sf`** (*Object*) | **Tabla completa**: atributos estadísticos (`cod_mzn`, `n_per`) unidos a la columna geométrica `sfc`. | `st_read()`, `st_as_sf()`, `st_drop_geometry()` |
 
-![](images/paste-5.png){fig-align="center" style="max-height: 185px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 8px;"}
+![](images/paste-5.png){fig-align="center" style="max-height: 195px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 8px;"}
 
 <p style="text-align:center; font-size:0.72em; color:#cbd5e1;">
 
-En WKT, cada par <code>(lon lat)</code> se separa por espacio y no por comas.
+En WKT, el par <code>(lon lat)</code> se separa por espacios (no comas).
 
 </p>
 :::
@@ -498,7 +506,7 @@ Es un sistema de referencia que permite ubicar cualquier punto sobre la superfic
 :::
 
 ::: {.column width="44%"}
-![](images/paste-7.png){fig-align="center" style="max-height: 450px; width: auto; background: white; padding: 8px; border-radius: 8px;"}
+![](images/paste-7.png){fig-align="center" style="max-height: 490px; width: auto; background: white; padding: 8px; border-radius: 8px;"}
 :::
 :::::
 
@@ -539,7 +547,7 @@ Cómo seleccionar manzanas y barrios mediante atributos (`dplyr`) y predicados e
 
 ::::: columns
 ::: {.column width="60%"}
-![](images/paste-14.png){fig-align="center" style="max-height: 470px; width: auto; border-radius: 8px;"}
+![](images/paste-14.png){fig-align="center" style="max-height: 500px; width: auto; border-radius: 8px;"}
 :::
 
 ::: {.column width="40%"}
@@ -557,7 +565,7 @@ Cómo seleccionar manzanas y barrios mediante atributos (`dplyr`) y predicados e
 
 ::::: columns
 ::: {.column width="43%"}
-Como un objeto `sf` es también un `data.frame`, acepta directamente los verbos de `dplyr` (`filter`, `select`, `mutate`, `group_by`, `summarise`), **conservando automáticamente la geometría de cada polígono**. 
+Como un objeto `sf` es también un `data.frame`, acepta directamente los verbos de `dplyr` (`filter`, `select`, `mutate`, `group_by`, `summarise`), **conservando automáticamente la geometría de cada polígono**.
 
 ```{r slide-31-plot-code}
 #| eval: false
@@ -586,7 +594,7 @@ ggplot() +
 ```{r slide-31-plot-render}
 #| echo: false
 #| fig-width: 7.4
-#| fig-height: 5.1
+#| fig-height: 5.5
 #| fig-dpi: 180
 barrios_foco <- c("YUNGAY", "SAN BORJA", "PARQUE ALMAGRO", "MATTA SUR")
 mzn_foco <- mzn_stgo_utm |> filter(barrio %in% barrios_foco)
@@ -630,13 +638,13 @@ ggplot() +
 :::::
 
 ::: takeaway-pill
-<strong>Detalle clave al hacer <code>left_join()</code>:</strong> el <strong>primer argumento</strong> del join debe ser siempre el objeto <code>sf</code> (<code>sf_obj |> left_join(tabla_df, by = "cod_mzn")</code>) para que el resultado conserve la clase espacial.
+<strong>Detalle clave al hacer <code>left_join()</code>:</strong> el <strong>primer argumento</strong> del join debe ser siempre el objeto <code>sf</code> (<code>sf_obj \|\> left_join(tabla_df, by = "cod_mzn")</code>) para que el resultado conserve la clase espacial.
 :::
 
 ## 3.2. Filtrado Espacial por Geometría (`st_filter` y `st_intersects`)
 
-::::: columns
-::: {.column width="43%"}
+:::::: columns
+:::: {.column width="43%"}
 Cuando la base censal **no incluye** la columna `barrio` —algo habitual en capas del INE—, filtramos por **relación espacial** (`st_intersects`, `st_within` o `st_touches` en `EPSG:32719`):
 
 ```{r slide-32-plot-code}
@@ -656,13 +664,13 @@ mzn_en_sb <- censo_stgo_utm |>
 ::: takeaway-pill
 <strong>Predicados clave:</strong> <code>st_intersects()</code> captura todo polígono que toca o solapa a <code>y</code>; <code>st_within()</code> exige contención 100% interior; <code>st_touches()</code> selecciona vecinos colindantes.
 :::
-:::
+::::
 
 ::: {.column width="57%"}
 ```{r slide-32-plot-render}
 #| echo: false
 #| fig-width: 7.4
-#| fig-height: 5.2
+#| fig-height: 5.5
 #| fig-dpi: 180
 poly_sb <- barrios_stgo_utm |> filter(BARRIO == "SAN BORJA")
 caja_sb <- st_bbox(st_buffer(poly_sb, dist = 320))
@@ -705,7 +713,7 @@ ggplot() +
   )
 ```
 :::
-:::::
+::::::
 
 # Parte 4. Análisis Exploratorio Espacial (EDA) y Problemas Reales {background-color="#0f172a"}
 
@@ -713,8 +721,8 @@ ggplot() +
 
 ## 4.1. Problema 1: Manzanas sin Habitantes (`n_per == 0`)
 
-::::: columns
-::: {.column width="43%"}
+:::::: columns
+:::: {.column width="43%"}
 De las **`1.711` manzanas** del Censo 2024 en Santiago, **`419` (`24,5%`) tienen `0` residentes** (parques, hospitales, ministerios y oficinas).
 
 ```{r slide-41-plot-code}
@@ -737,13 +745,13 @@ mzn_stgo_utm |>
 ::: takeaway-pill
 <strong>Cuidado al promediar:</strong> si incluyes manzanas con <code>n_per == 0</code>, divides <code>0/0</code> (<code>NaN</code>) o asignas <code>0</code> años de escolaridad a parques y oficinas, hundiendo el promedio del barrio.
 :::
-:::
+::::
 
 ::: {.column width="57%"}
 ```{r slide-41-plot-render}
 #| echo: false
 #| fig-width: 7.4
-#| fig-height: 5.2
+#| fig-height: 5.5
 #| fig-dpi: 180
 almagro_sb <- mzn_stgo_utm |>
   filter(barrio %in% c("PARQUE ALMAGRO", "SAN BORJA")) |>
@@ -798,7 +806,7 @@ ggplot() +
   )
 ```
 :::
-:::::
+::::::
 
 ## 4.2. Problema 2: Cruces Espaciales en Bordes (`st_point_on_surface`)
 
@@ -819,14 +827,14 @@ join_barrios <- st_join(
 )
 ```
 
-![](images/paste-16.png){fig-align="center" style="max-height: 155px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 4px;"}
+![](images/paste-16.png){fig-align="center" style="max-height: 165px; width: auto; background: white; padding: 4px; border-radius: 6px; margin-top: 4px;"}
 :::
 
 ::: {.column width="56%"}
 ```{r slide-42-plot-render}
 #| echo: false
 #| fig-width: 7.4
-#| fig-height: 5.2
+#| fig-height: 5.5
 #| fig-dpi: 180
 ms_poly <- barrios_stgo_utm |> filter(BARRIO == "MATTA SUR")
 mzn_ms_int <- mzn_stgo_utm |> st_filter(ms_poly, .predicate = st_intersects)
@@ -883,8 +891,8 @@ De la exploración estática con `ggplot2::geom_sf()` a la visualización intera
 
 ## 5.1. Cartografía Estática para Diagnóstico Rápido (`ggplot2::geom_sf`)
 
-::::: columns
-::: {.column width="42%"}
+:::::: columns
+:::: {.column width="42%"}
 Permite visualizar de un vistazo dónde están las manzanas sin PEA (en gris) y la distribución de un indicador en **Barrio Yungay** (`194` manzanas):
 
 ```{r slide-51-plot-code}
@@ -909,16 +917,16 @@ ggplot() +
   )
 ```
 
-::: {.takeaway-pill}
+::: takeaway-pill
 <strong>Limitación:</strong> al ver una manzana destacada, no podemos consultar su código o cifra exacta con el cursor. Para eso usamos <code>maplibre_view()</code>.
 :::
-:::
+::::
 
 ::: {.column width="58%"}
 ```{r slide-51-plot-render}
 #| echo: false
 #| fig-width: 7.4
-#| fig-height: 5.2
+#| fig-height: 5.5
 #| fig-dpi: 180
 yungay_mzn <- mzn_stgo_utm |> filter(barrio == "YUNGAY")
 yungay_lim <- barrios_stgo_utm |> filter(BARRIO == "YUNGAY")
@@ -953,7 +961,7 @@ ggplot() +
   )
 ```
 :::
-:::::
+::::::
 
 ## 5.2. Exploración Interactiva Rápida con `mapgl::maplibre_view()`
 
@@ -1006,7 +1014,7 @@ mzn_foco_web |>
     column = "escolaridad_18",
     palette = viridisLite::viridis,
     legend_position = "bottom-right",
-    height = "500px"
+    height = "540px"
   )
 ```
 :::

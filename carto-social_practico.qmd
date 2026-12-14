@@ -15,6 +15,9 @@ format:
       - text: "Volver a la Presentación (Slides)"
         href: carto-social_slide.html
         icon: easel
+      - text: "Descargar RProject completo (.zip)"
+        href: downloads/carto-social_practico_rproj.zip
+        icon: file-earmark-zip
       - text: "Descargar código (.qmd)"
         href: carto-social_practico.qmd
         icon: file-earmark-code
@@ -43,6 +46,19 @@ data/barrios_santiago.gpkg
 ```         
 data/mbht_santiago.xlsx
 ```
+
+::: {.callout-tip}
+### Material descargable para replicar en RStudio (RProject)
+
+Descarga el paquete completo (abre `carto-social-practico.Rproj` en RStudio para que las rutas relativas `data/...` funcionen de inmediato) o descarga cada archivo por separado:
+
+- 📦 <a href="downloads/carto-social_practico_rproj.zip" download><strong>Proyecto RStudio completo (<code>carto-social_practico_rproj.zip</code>)</strong></a> — incluye `carto-social-practico.Rproj`, `carto-social_practico.qmd`, carpeta `data/` y `README.txt`.
+- 📄 <a href="carto-social_practico.qmd" download><strong>Código fuente (<code>carto-social_practico.qmd</code>)</strong></a>
+- 🗂️ **Bases de datos individuales:**
+  - <a href="data/censo2024_santiago_manzanas.gpkg" download><code>censo2024_santiago_manzanas.gpkg</code></a> (Manzanas Censo 2024 de Santiago)
+  - <a href="data/barrios_santiago.gpkg" download><code>barrios_santiago.gpkg</code></a> (27 barrios oficiales IMS)
+  - <a href="data/mbht_santiago.xlsx" download><code>mbht_santiago.xlsx</code></a> (Índice de seguridad MBHT)
+:::
 
 ------------------------------------------------------------------------
 
@@ -86,7 +102,7 @@ st_crs(geom_mzn_stgo)$input               # CRS actual (esperamos WGS 84 / grado
 unique(st_geometry_type(geom_mzn_stgo))   # tipo de geometría almacenada en cada fila
 
 # Explorar rápidamente las columnas y primeros valores de la base censal espacial
-glimpse(geom_mzn_stgo)
+#glimpse(geom_mzn_stgo)
 ```
 
 ------------------------------------------------------------------------

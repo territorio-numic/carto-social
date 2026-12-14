@@ -1,6 +1,12 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - carto-social_practico.qmd
+    - data/censo2024_santiago_manzanas.gpkg
+    - data/barrios_santiago.gpkg
+    - data/mbht_santiago.xlsx
+    - downloads/carto-social_practico_rproj.zip
   render:
     - index.qmd
     - carto-social_slide.qmd
@@ -27,15 +33,12 @@ website:
       - text: "Sesión Práctica"
         href: carto-social_practico.qmd
     right:
-      - text: "Curso 2: Geovisor-IA →"
-        href: https://territorio-numic.github.io/geovisor-ia/
-        target: "_blank"
       - icon: github
         href: https://github.com/territorio-numic/carto-social
         aria-label: "Repositorio en GitHub"
   page-footer:
     left: "Núcleo Milenio en Inseguridad y Cohesión Urbana (NUMIC · NCS2025_047)"
-    right: "Taller Preámbulo: Pensamiento Espacial, Data Wrangling y EDA en R"
+    right: "Taller: Pensamiento Espacial, Data Wrangling y EDA en R"
 
 format:
   html:

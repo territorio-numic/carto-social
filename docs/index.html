@@ -258,10 +258,6 @@ ul.task-list li input[type="checkbox"] {
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="https://territorio-numic.github.io/geovisor-ia/" target="_blank"> 
-<span class="menu-text">Curso 2: Geovisor-IA →</span></a>
-  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/territorio-numic/carto-social"> <i class="bi bi-github" role="img" aria-label="Repositorio en GitHub">
 </i> 
@@ -304,7 +300,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Fecha de publicación</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">11 de diciembre de 2026</p>
+      <p class="date">14 de diciembre de 2026</p>
     </div>
   </div>
   
@@ -319,19 +315,6 @@ ul.task-list li input[type="checkbox"] {
 <section id="descripción-del-taller" class="level3">
 <h3 class="anchored" data-anchor-id="descripción-del-taller">Descripción del Taller</h3>
 <p>Este taller introduce a investigadores en el <strong>pensamiento y análisis espacial</strong> utilizando el entorno <strong>R/RStudio</strong>. A lo largo de la sesión, aprovecharemos la georreferenciación de las bases de datos tradicionales para comprender las <strong>geografías de la desigualdad, la inseguridad y la cohesión social</strong>. Mediante un flujo de trabajo práctico y reproducible, aprenderemos a manejar la geolocalización de los datos para así construir <strong>cartografías tanto estáticas como interactivas</strong>.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Articulación Curricular: Preámbulo de <em>Geovisor-IA</em>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Este curso constituye el <strong>primer eslabón formativo</strong> antes de pasar al diseño de plataformas web avanzadas en <a href="https://territorio-numic.github.io/geovisor-ia/"><strong>Geovisor-IA</strong></a>. Aquí nos concentramos en lo que ocurre <strong>antes</strong> de publicar un visor: cómo se estructuran las geometrías en R (<code>sf</code>), cómo seleccionar y filtrar polígonos, y cómo diagnosticar anomalías territoriales reales (manzanas sin habitantes, bordes descalzados, denominadores pequeños o proyecciones incompatibles) mediante el <strong>Análisis Exploratorio de Datos Espaciales (EDA)</strong>.</p>
-</div>
-</div>
 <p style="margin-top: 1.4rem; margin-bottom: 1.6rem;">
 <a href="./carto-social_slide.html" class="btn btn-primary" role="button" target="_blank" style="margin-right: 0.6rem;">🖥️ Abrir Presentación de Cátedra (<code>carto-social_slide</code>)</a> <a href="./carto-social_practico.html" class="btn btn-outline-primary" role="button">💻 Ir a la Sesión Práctica en R (<code>carto-social_practico</code>)</a>
 </p>
@@ -339,7 +322,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="estructura-de-contenidos-del-taller" class="level3">
 <h3 class="anchored" data-anchor-id="estructura-de-contenidos-del-taller">Estructura de Contenidos del Taller</h3>
-<p>Tomando como base conceptual la taxonomía y operatoria del paquete <code>sf</code> sistematizada por <strong>Rubén Fernández-Casal (<em>Estadística Espacial</em>, Cap. 2: Datos espaciales)</strong> y aplicándola a las <strong><code>1.711</code> manzanas censales</strong> y <strong><code>27</code> barrios oficiales</strong> de la <strong>comuna de Santiago (<code>CUT 13101</code>)</strong>, el taller se organiza en cinco módulos:</p>
+<p>Tomando como base conceptual la taxonomía y operatoria del paquete <code>sf</code> sistematizada por <strong>Rubén Fernández-Casal (<em>Estadística Espacial</em>, Cap. 2: Datos espaciales)</strong> y aplicándola a las <strong><code>1.711</code> manzanas censales</strong> y <strong><code>27</code> barrios oficiales</strong> de la <strong>comuna de Santiago (<code>CUT 13101</code>)</strong>, el taller se organiza en cinco partes:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -348,36 +331,36 @@ ul.task-list li input[type="checkbox"] {
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Módulo</th>
+<th style="text-align: left;">Parte</th>
 <th style="text-align: left;">Eje Formativo</th>
 <th style="text-align: left;">Contenidos Clave</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><strong>Módulo 1</strong></td>
+<td style="text-align: left;"><strong>Parte 1</strong></td>
 <td style="text-align: left;"><strong>Pensamiento Espacial y Tipos de Datos Geográficos</strong></td>
 <td style="text-align: left;">Del <code>data.frame</code> sociológico al dato espacial. Datos vectoriales vs.&nbsp;ráster. Taxonomía de procesos espaciales (Fernández-Casal): <strong>procesos regionales/reticulares</strong> (manzanas y barrios), <strong>procesos puntuales</strong> (delitos/equipamientos) y <strong>procesos geoestadísticos</strong> (islas de calor).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Módulo 2</strong></td>
+<td style="text-align: left;"><strong>Parte 2</strong></td>
 <td style="text-align: left;"><strong>Anatomía del Paquete <code>sf</code> y Sistemas de Coordenadas (<code>CRS</code>)</strong></td>
-<td style="text-align: left;">El estándar <em>Simple Features</em> (<code>ISO 19125</code>): objetos <code>sf</code>, columna de lista geométrica <code>sfc</code> y geometrías primitivas <code>sfg</code> (<code>POINT</code>, <code>POLYGON</code>, <code>MULTIPOLYGON</code>). Coordenadas geodésicas (<code>EPSG:4326</code> en grados) vs.&nbsp;proyectadas (<code>EPSG:32719</code> UTM 19S en metros).</td>
+<td style="text-align: left;">El estándar <em>Simple Features</em> (<code>ISO 19125</code>): objetos <code>sf</code> y columna de lista geométrica <code>sfc</code> (<code>POINT</code>, <code>LINESTRING</code>, <code>POLYGON</code>, <code>MULTIPOLYGON</code>). Coordenadas geodésicas (<code>EPSG:4326</code> en grados) vs.&nbsp;proyectadas (<code>EPSG:32719</code> UTM 19S en metros).</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Módulo 3</strong></td>
+<td style="text-align: left;"><strong>Parte 3</strong></td>
 <td style="text-align: left;"><strong>Data Wrangling Espacial: Selección, Filtrado y Cruces de Polígonos</strong></td>
-<td style="text-align: left;">Integración <code>sf</code> + <code>tidyverse</code>. Selección por atributos (<code>filter()</code>) vs.&nbsp;selección geométrica (<code>st_filter()</code>, <code>st_intersects()</code>, <code>st_within()</code>, <code>st_crop()</code>, buffers métricos con <code>st_buffer()</code>). Cruces espaciales seguros mediante punto interior (<code>st_point_on_surface()</code>).</td>
+<td style="text-align: left;">Integración <code>sf</code> + <code>tidyverse</code>. Selección por atributos (<code>filter()</code>) vs.&nbsp;selección geométrica (<code>st_filter()</code>, <code>st_intersects()</code>, <code>st_within()</code>, <code>st_touches()</code>). Cruces espaciales seguros mediante punto interior (<code>st_point_on_surface()</code>).</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Módulo 4</strong></td>
+<td style="text-align: left;"><strong>Parte 4</strong></td>
 <td style="text-align: left;"><strong>Análisis Exploratorio de Datos Espaciales (EDA) y Diagnóstico de Anomalías</strong></td>
-<td style="text-align: left;">Qué mirar cuando recién exploramos una base territorial: <strong>(1) Manzanas sin habitantes (<code>n_per == 0</code>)</strong> (<code>419</code> manzanas en Santiago correspondientes a parques, oficinas o equipamientos); <strong>(2) Inestabilidad por micro-denominadores</strong>; <strong>(3) Topologías inválidas (<code>st_is_valid</code>)</strong>; y <strong>(4) Vecino más cercano (<code>st_nearest_feature</code>)</strong>.</td>
+<td style="text-align: left;">Qué mirar cuando recién exploramos una base territorial: <strong>(1) Manzanas sin habitantes (<code>n_per == 0</code>)</strong> (<code>419</code> manzanas en Santiago correspondientes a parques, oficinas o equipamientos); <strong>(2) Bordes descalzados en cruces espaciales</strong>; <strong>(3) Protección frente a denominadores en cero (<code>NA</code>)</strong>.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><strong>Módulo 5</strong></td>
-<td style="text-align: left;"><strong>De la Cartografía Estática al Visor Interactivo con Tooltip</strong></td>
-<td style="text-align: left;">Exploración rápida con <code>plot.sf()</code> y mapas estáticos reproducibles con <code>ggplot2::geom_sf()</code>. Construcción de cartografías interactivas WebGL (<code>mapgl</code>) con <strong>tooltips HTML multicapa</strong> para explorar las geografías de la <strong>desigualdad</strong>, la <strong>inseguridad</strong> y la <strong>cohesión social</strong> en los 27 barrios de Santiago.</td>
+<td style="text-align: left;"><strong>Parte 5</strong></td>
+<td style="text-align: left;"><strong>Cartografías Estáticas e Interactivas en R</strong></td>
+<td style="text-align: left;">Mapas estáticos reproducibles con <code>ggplot2::geom_sf()</code> y exploración interactiva rápida con <code>mapgl::maplibre_view()</code> para analizar la distribución espacial de indicadores socioespaciales en la comuna de Santiago.</td>
 </tr>
 </tbody>
 </table>
@@ -386,7 +369,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="referencias-fundamentales" class="level3">
 <h3 class="anchored" data-anchor-id="referencias-fundamentales">Referencias Fundamentales</h3>
 <ul>
-<li><strong>Fernández-Casal, R.</strong> (2022). <em>Estadística Espacial con R — Capítulo 2: Datos espaciales</em>. Disponible en GitHub: <a href="https://github.com/rubenfcasal/estadistica_espacial/blob/main/02-datos.Rmd"><code>rubenfcasal/estadistica_espacial/02-datos.Rmd</code></a>.</li>
+<li><strong>Fernández-Casal, R.</strong> (2022). <em>Estadística Espacial con R — Capítulo 2: Datos espaciales</em>. Disponible en: <a href="https://rubenfcasal.github.io/estadistica_espacial/datos.html">https://rubenfcasal.github.io/estadistica_espacial/datos.html</a>.</li>
 <li><strong>Pebesma, E., &amp; Bivand, R.</strong> (2023). <em>Spatial Data Science: With Applications in R</em>. Chapman and Hall/CRC.</li>
 <li><strong>Lovelace, R., Nowosad, J., &amp; Muenchow, J.</strong> (2024). <em>Geocomputation with R</em>. CRC Press.</li>
 </ul>
@@ -818,7 +801,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Taller Preámbulo: Pensamiento Espacial, Data Wrangling y EDA en R</p>
+<p>Taller: Pensamiento Espacial, Data Wrangling y EDA en R</p>
 </div>
   </div>
 </footer>

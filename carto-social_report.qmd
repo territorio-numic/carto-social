@@ -55,7 +55,7 @@ Este taller introduce a investigadores en el **pensamiento y análisis espacial*
 ::: callout-important
 ### Objetivo Formativo: El Arte del *Data Wrangling* y el *EDA Espacial*
 
-Este curso constituye el **preámbulo metodológico** de [**Geovisor-IA**](https://territorio-numic.github.io/geovisor-ia/). Antes de diseñar tableros automatizados, un investigador social necesita responder preguntas fundamentales cuando abre por primera vez una cartografía censal o municipal:
+Antes de construir mapas o tableros temáticos, un investigador social necesita responder preguntas fundamentales cuando abre por primera vez una cartografía censal o municipal:
 
 - *¿Cómo se estructura un objeto espacial (`sf`) por dentro y en qué se diferencia de un `data.frame` común?*
 - *¿Cómo selecciono o filtro polígonos específicos (por barrio, por umbral poblacional o por distancia en metros)?*
@@ -1175,7 +1175,7 @@ crear_visor_tooltip_stgo(
 
 ------------------------------------------------------------------------
 
-## Síntesis de Aprendizajes y Continuación hacia *Geovisor-IA*
+## Síntesis de Aprendizajes
 
 A lo largo de este taller hemos recorrido el ciclo completo de preparación y exploración de datos espaciales en R:
 
@@ -1183,10 +1183,4 @@ A lo largo de este taller hemos recorrido el ciclo completo de preparación y ex
 2.  **Dominamos el paquete `sf` y los `CRS`:** Aprendimos cómo conviven los atributos tabulares con la columna geométrica `sfc`, y por qué siempre proyectamos a **`EPSG:32719` (metros)** para medir áreas (`hab/ha`), distancias y buffers antes de pasar a **`EPSG:4326` (grados)** para la web.
 3.  **Seleccionamos y filtramos polígonos con precisión:** Combinamos `dplyr::filter()` con predicados geométricos (`st_filter()`, `st_intersects()`, `st_buffer()`) y cruces por punto interior (`st_point_on_surface()`).
 4.  **Auditamos problemas reales en el EDA espacial:** Identificamos las **`419` manzanas sin habitantes (`n_per == 0`)** de la comuna de Santiago, protegimos los promedios barriales frente a ceros estructurales y controlamos el efecto de los pequeños denominadores en la escala cromática (`P2–P98`).
-5.  **Construimos cartografías estáticas (`ggplot2::geom_sf`) e interactivas con Tooltip (`mapgl`):** Transformamos el mapa en un instrumento de inspección micro-territorial para comprender las geografías de la desigualdad, la inseguridad y la cohesión social.
-
-::: callout-tip
-### Continúa en el Curso 2: *Geovisor-IA*
-
-Con estas bases de *Data Wrangling* y *EDA espacial*, puedes avanzar directamente al segundo curso: [**Construcción de Geovisores Territoriales con R, Quarto e IA (`geovisor-ia`)**](https://territorio-numic.github.io/geovisor-ia/), donde abordamos cómo integrar múltiples componentes interactivos y dirigir asistentes de IA mediante *Prompt Engineering* avanzado.
-:::
+5.  **Construimos cartografías estáticas (`ggplot2::geom_sf`) e interactivas (`mapgl`):** Transformamos el mapa en un instrumento de inspección micro-territorial para comprender las geografías de la desigualdad, la inseguridad y la cohesión social.
